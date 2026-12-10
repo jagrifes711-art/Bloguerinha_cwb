@@ -1,1 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLOGUERINHA CWB</title>
+  <style>
+    :root { --bg:#07080b; --surface:#12151e; --surface-2:#191e2b; --text:#f6f8fc; --muted:#9ea8bc; --accent:#ffffff; --border:rgba(255,255,255,0.12); --danger:#e05252; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:radial-gradient(circle at 50% -10%,#1d2436 0%,#07080b 55%); color:var(--text); min-height:100vh; line-height:1.4; }
+    .top-bar { background:#ffffff; color:#07080b; text-align:center; font-size:0.68rem; font-weight:900; letter-spacing:0.12em; padding:6px 12px; text-transform:uppercase; }
+    header { position:sticky; top:0; z-index:20; backdrop-filter:blur(14px); background:rgba(7,8,11,0.92); border-bottom:1px solid var(--border); }
+    .topbar { max-width:1120px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .brand-box { display:flex; align-items:center; gap:10px; }
+    .header-logo { width:38px; height:38px; object-fit:contain; border-radius:9px; background:#000000; border:1px solid var(--border); padding:2px; flex-shrink:0; }
+    .brand-title { font-size:1rem; font-weight:900; letter-spacing:0.09em; color:var(--accent); }
+    .actions { display:flex; gap:8px; align-items:center; flex-shrink:0; }
+    .btn { border:1px solid var(--border); background:var(--surface-2); color:var(--text); padding:8px 12px; border-radius:10px; font-size:0.82rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; }
+    .btn:disabled { opacity:0.45; cursor:not-allowed; }
+    .btn-accent { background:var(--accent); color:#07080b; border-color:var(--accent); }
+    .btn-whatsapp { background:#1ea952; color:#ffffff; border-color:#1ea952; }
+    .btn-danger { background:rgba(224,82,82,0.16); color:#ff8c8c; border-color:rgba(224,82,82,0.35); }
+    .btn-warning { background:rgba(235,178,52,0.16); color:#ffd369; border-color:rgba(235,178,52,0.35); }
+    .cart-icon-btn { padding:8px 11px; font-size:0.95rem; }
+    .cart-badge { background:#07080b; color:#ffffff; font-size:0.72rem; font-weight:800; padding:1px 6px; border-radius:999px; line-height:1.2; }
+    .search-strip { max-width:1120px; margin:0 auto; padding:0 16px 12px; }
+    .container { max-width:1120px; margin:0 auto; padding:14px 16px 64px; }
+    .hero-banner { position:relative; overflow:hidden; background:linear-gradient(135deg,#181e2e 0%,#0d1018 65%,#141926 100%); border:1px solid rgba(255,255,255,0.18); border-radius:20px; padding:20px 18px; margin-bottom:16px; box-shadow:0 14px 34px rgba(0,0,0,0.45); }
+    .hero-banner::before { content:""; position:absolute; top:-60px; right:-60px; width:190px; height:190px; background:radial-gradient(circle,rgba(255,255,255,0.14),transparent 70%); pointer-events:none; }
+    .hero-top { display:flex; align-items:center; gap:14px; margin-bottom:12px; }
+    .hero-emblem { width:64px; height:64px; border-radius:14px; object-fit:contain; background:#000000; border:1px solid rgba(255,255,255,0.22); padding:4px; flex-shrink:0; }
+    .hero-tag { font-size:0.68rem; font-weight:900; letter-spacing:0.14em; text-transform:uppercase; color:#d8e0f0; margin-bottom:3px; }
+    .hero-headline { font-size:1.35rem; font-weight:900; letter-spacing:0.02em; line-height:1.12; color:#ffffff; }
+    .hero-sub { font-size:0.84rem; color:#b3bdd1; margin-bottom:14px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:8px; }
+    .insta-btn { padding:8px 12px; font-size:0.8rem; background:rgba(255,255,255,0.06); color:#ffffff; border:1px solid rgba(255,255,255,0.2); border-radius:10px; }
+    .address-box { background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px; }
+    .address-box strong { display:block; font-size:1rem; color:var(--accent); margin-top:4px; }
+    .input, .select, .textarea { width:100%; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.88rem; }
+    .categories { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:14px; scrollbar-width:none; }
+    .categories::-webkit-scrollbar { display:none; }
+    .tab-btn { border:1px solid var(--border); background:var(--surface); color:var(--muted); padding:8px 14px; border-radius:10px; font-size:0.82rem; font-weight:600; white-space:nowrap; cursor:pointer; }
+    .tab-btn.active { background:var(--accent); color:#07080b; border-color:var(--accent); font-weight:800; }
+    .section-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px; }
+    .section-title { font-size:0.95rem; font-weight:800; letter-spacing:0.03em; }
+    .section-count { font-size:0.78rem; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (min-width:760px) { .grid { grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:16px; } .hero-banner { padding:24px; } .hero-headline { font-size:1.65rem; } }
+    .card { background:var(--surface); border:1px solid var(--
+                                                                <script>
+    const WHATSAPP_NUMBER = "5541996421026";
+    const STORE_ADDRESS = "Curitiba - PR";
+    const BRAND_IMAGE = "./02cddf74-047c-460f-a43f-31c77752041c.jpeg";
+    const ADMIN_USER = "admin";
+    const ADMIN_PASS = "1234";
+    const STORAGE_KEY = "blogerinha_cwb_catalogo_v1";
+    const LEGACY_STORAGE_KEY = "blogerinha_cwb_catalogo_v0";
+    const CUSTOM_CATS_KEY = "blogerinha_cwb_categorias_v1";
+    const DB_NAME = "blogerinha_cwb_db";
+    const DB_STORE = "kv_store";
+    const BASE_CATEGORIES = ["Coleção Natal", "Coleção Ano Novo", "Modinha"];
 
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "1",
+        name: "Conjunto poliamida premium pimenta",
+        category: "Coleção Natal",
+        sizes: ["Tamanho Único"],
+        price: 199.99,
+        soldOut: false,
+        images: ["./02cddf74-047c-460f-a43f-31c77752041c.jpeg"]
+      },
+      {
+        id: "2",
+        name: "Conjunto tricô modal pimenta",
+        category: "Coleção Natal",
+        sizes: ["Tamanho Único"],
+        price: 219.90,
+        soldOut: false,
+        images: ["./da526774-e730-4a1e-8552-1367fb78f363.jpeg"]
+      },
+      {
+        id: "3",
+        name: "Conjunto modal premium pimenta",
+        category: "Coleção Natal",
+        sizes: ["Tamanho Único"],
+        price: 229.90,
+        soldOut: false,
+        images: ["./b9ae2c37-cb93-4870-826e-6a007bff45b0.jpeg"]
+      },
+      {
+        id: "4",
+        name: "Conjunto Canelado 3d faixa rosa",
+        category: "Coleção Natal",
+        sizes: ["Tamanho Único"],
+        price: 229.99,
+        soldOut: false,
+        images: ["./a399a9c3-96da-4b3d-8a55-5c08391e5dfb.jpeg"]
+      },
+      {
+        id: "5",
+        name: "Vestido modal pimenta",
+        category: "Coleção Natal",
+        sizes: ["Tamanho Único"],
+        price: 199.90,
+        soldOut: false,
+        images: ["./7827cf0b-de98-43ef-b33a-6fcef6f590e4.jpeg"]
+      }
+    ];
+
+    let customCategories = loadCustomCategories();
+    let products = [...DEFAULT_PRODUCTS];
+    let cart = [];
+    let selectedCategory = "Coleção Natal";
+    let selectedSizesByProduct = {};
+    let activeDetailImageIndex = 0;
+    let fullscreenImages = [];
+    let fullscreenIndex = 0;
+    let isLoggedIn = false;
+    let footerTapCount = 0;
+    let footerTapTimer = null;
+
+    function normalizeProduct(p) {
+      const imgs = Array.isArray(p.images) ? p.images.filter(Boolean) : (p.image ? [p.image] : []);
+      return { ...p, images: imgs, image: imgs[0] || "" };
+    }
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) { reject(new Error("Sem IndexedDB")); return; }
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = e => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbGet(key) {
+      try {
+        const db = await openDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, "readonly");
+          const req = tx.objectStore(DB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      } catch {
+        return null;
+      }
+    }
+
+    async function dbSet(key, val) {
+      try {
+        const db = await openDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, "readwrite");
+          const req = tx.objectStore(DB_STORE).put(val, key);
+          req.onsuccess = () => resolve(true);
+          req.onerror = () => reject(req.error);
+        });
+      } catch {
+        return false;
+      }
+    }
+
+    function loadCustomCategories() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_CATS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed.filter(Boolean) : [];
+      } catch { return []; }
+    }
+
+    function saveCustomCategories() {
+      try { localStorage.setItem(CUSTOM_CATS_KEY, JSON.stringify(customCategories)); } catch {}
+    }
+
+    function getAllCategories() {
+      const merged = [...BASE_CATEGORIES, ...customCategories, ...products.map(p => p.category || "Modinha")];
+      return [...new Set(merged.map(c => String(c || "").trim()).filter(Boolean))];
+    }
+
+    async function initProducts() {
+      const fromDb = await dbGet(STORAGE_KEY);
+      if (Array.isArray(fromDb) && fromDb.length) {
+        products = fromDb.map(normalizeProduct);
+      } else {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : null;
+          products = (Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_PRODUCTS).map(normalizeProduct);
+        } catch {
+          products = DEFAULT_PRODUCTS.map(normalizeProduct);
+        }
+      }
+      renderCategories();
+      renderProducts();
+    }
+
+    async function saveProducts() {
+      const normalized = products.map(normalizeProduct);
+      products = normalized;
+      
