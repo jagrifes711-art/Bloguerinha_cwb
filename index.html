@@ -20,7 +20,6 @@
     .btn-accent { background:var(--accent); color:#ffffff; border-color:var(--accent); }
     .btn-whatsapp { background:#1ea952; color:#ffffff; border-color:#1ea952; }
     .btn-danger { background:rgba(217,56,58,0.12); color:#b92527; border-color:rgba(217,56,58,0.3); }
-    .btn-warning { background:rgba(214,154,14,0.16); color:#8c5e00; border-color:rgba(214,154,14,0.35); }
     .cart-icon-btn { padding:8px 11px; font-size:0.95rem; }
     .cart-badge { background:#ffffff; color:#111318; font-size:0.72rem; font-weight:800; padding:1px 6px; border-radius:999px; line-height:1.2; }
     .search-strip { max-width:1120px; margin:0 auto; padding:0 16px 12px; }
@@ -36,7 +35,7 @@
     .insta-btn { padding:8px 12px; font-size:0.8rem; background:#ffffff; color:var(--text); border:1px solid var(--border); border-radius:10px; }
     .address-box { background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px; }
     .address-box strong { display:block; font-size:1rem; color:var(--accent); margin-top:4px; }
-    .input, .select, .textarea { width:100%; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.88rem; }
+    .input, .select { width:100%; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:0.88rem; }
     .categories { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:14px; scrollbar-width:none; }
     .categories::-webkit-scrollbar { display:none; }
     .tab-btn { border:1px solid var(--border); background:var(--surface); color:var(--muted); padding:8px 14px; border-radius:10px; font-size:0.82rem; font-weight:600; white-space:nowrap; cursor:pointer; }
@@ -85,16 +84,12 @@
     .form-grid { display:flex; flex-direction:column; gap:10px; }
     .field-label { font-size:0.8rem; color:var(--muted); margin-bottom:3px; display:block; }
     .section-divider { margin:12px 0 6px; padding-top:10px; border-top:1px solid var(--border); font-size:0.9rem; font-weight:700; color:var(--accent); }
-    .admin-list { margin-top:16px; display:flex; flex-direction:column; gap:8px; }
-    .admin-item { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; background:var(--surface-2); padding:10px; border-radius:10px; font-size:0.85rem; }
-    .admin-item-btns { display:flex; gap:6px; flex-wrap:wrap; }
     .cart-item { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border); font-size:0.88rem; }
     footer { text-align:center; color:var(--muted); font-size:0.78rem; padding:20px 16px; border-top:1px solid var(--border); background:#ffffff; }
-    .secret-footer-brand { cursor:pointer; user-select:none; color:var(--text); font-weight:700; }
   </style>
 </head>
 <body>
-  <div class="top-bar">BLOGUERINHA CWB • COLEÇÃO NATAL • ENTREGA RÁPIDA</div>
+  <div class="top-bar">BLOGUERINHA CWB • COLEÇÃO NATAL, ANO NOVO E PRAIA • ENTREGA RÁPIDA</div>
   <header>
     <div class="topbar">
       <div class="brand-box">
@@ -120,7 +115,7 @@
           <h1 class="hero-headline">LOOKS QUE VIRAM TENDÊNCIA.</h1>
         </div>
       </div>
-      <p class="hero-sub">Coleção Natal disponível, envio rápido e pedido direto pelo WhatsApp.</p>
+      <p class="hero-sub">Coleções Natal, Ano Novo e Praia disponíveis, envio rápido e pedido direto pelo WhatsApp.</p>
       <div class="hero-actions">
         <button class="btn insta-btn" id="openInstaAddressBtn" type="button">@bloguerinha_cwb_vs • Loja e Endereço</button>
         <a class="btn btn-whatsapp" href="https://wa.me/5541999391012" target="_blank" rel="noopener">Falar com a loja</a>
@@ -133,7 +128,7 @@
     </div>
     <div class="grid" id="productGrid"></div>
   </main>
-  <footer><span class="secret-footer-brand" id="secretFooterAdmin">BLOGUERINHA CWB</span> • @bloguerinha_cwb_vs • Curitiba - PR</footer>
+  <footer>BLOGUERINHA CWB • @bloguerinha_cwb_vs • Curitiba - PR</footer>
 
   <div class="modal-backdrop" id="instaModal">
     <div class="modal">
@@ -184,43 +179,14 @@
       </form>
     </div>
   </div>
-
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal">
-      <div class="modal-head"><h3>Painel Admin</h3><button class="btn" id="closeAdminBtn" type="button">Fechar</button></div>
-      <form id="loginForm" class="form-grid">
-        <div><label class="field-label" for="adminUser">Usuário</label><input class="input" id="adminUser" type="text" required autocomplete="username" /></div>
-        <div><label class="field-label" for="adminPass">Senha</label><input class="input" id="adminPass" type="password" required autocomplete="current-password" /></div>
-        <button class="btn btn-accent" type="submit">Entrar</button>
-      </form>
-      <div id="adminPanelContent" style="display:none;">
-        <form id="addProductForm" class="form-grid">
-          <div><label class="field-label" for="pName">Nome da peça</label><input class="input" id="pName" type="text" required placeholder="Ex: Conjunto Blogueirinha" /></div>
-          <div><label class="field-label" for="pCategorySelect">Categoria</label><select class="select" id="pCategorySelect"></select></div>
-          <div id="newCategoryBox" style="display:none;"><label class="field-label" for="pNewCategory">Nome da nova categoria</label><input class="input" id="pNewCategory" type="text" placeholder="Ex: Coleção Ano Novo, Modinha" /></div>
-          <div><label class="field-label" for="pStatus">Disponibilidade da peça</label><select class="select" id="pStatus"><option value="available">Disponível</option><option value="sold_out">Peça esgotada</option></select></div>
-          <div><label class="field-label" for="pSizes">Tamanhos (separados por vírgula)</label><input class="input" id="pSizes" type="text" value="Tamanho Único" /></div>
-          <div><label class="field-label" for="pPrice">Preço (R$)</label><input class="input" id="pPrice" type="number" step="0.01" min="0" required placeholder="199.99" /></div>
-          <div><label class="field-label" for="pFiles">Fotos da galeria (selecione 1 ou várias)</label><input class="input" id="pFiles" type="file" accept="image/*" multiple /></div>
-          <div><label class="field-label" for="pImage">URLs das fotos (opcional, separadas por vírgula ou linha)</label><textarea class="textarea" id="pImage" rows="2" placeholder="https://foto1.jpg, https://foto2.jpg"></textarea></div>
-          <button class="btn btn-accent" id="saveProductBtn" type="submit">Salvar peça</button>
-        </form>
-        <div class="admin-list" id="adminProductList"></div>
-      </div>
-    </div>
-  </div>
     <script>
     const WHATSAPP_NUMBER = "5541999391012";
-    const STORE_ADDRESS = "Curitiba - PR";
-    const BRAND_IMAGE = "./6dd40740-78b5-4949-847f-710c505ee49a.jpeg";
-    const ADMIN_USER = "admin";
-    const ADMIN_PASS = "1234";
-    const STORAGE_KEY = "blogerinha_cwb_catalogo_v2";
-    const LEGACY_STORAGE_KEY = "blogerinha_cwb_catalogo_v1";
-    const CUSTOM_CATS_KEY = "blogerinha_cwb_categorias_v1";
-    const DB_NAME = "blogerinha_cwb_db_v2";
-    const DB_STORE = "kv_store";
-    const BASE_CATEGORIES = ["Coleção Natal", "Coleção Ano Novo", "Modinha"];
+    const BRAND_LOGO = "./6dd40740-78b5-4949-847f-710c505ee49a.jpeg";
+    const CATEGORIES = [
+      "Coleção Natal",
+      "Coleção Ano Novo",
+      "Coleção Praia"
+    ];
 
     const DEFAULT_PRODUCTS = [
       {
@@ -271,7 +237,7 @@
       {
         id: "6",
         name: "Vestido poliamida premium",
-        category: "Vestido",
+        category: "Coleção Natal",
         sizes: ["Tamanho Único"],
         price: 189.90,
         soldOut: false,
@@ -280,7 +246,7 @@
       {
         id: "7",
         name: "Vestido tricô modal pimenta",
-        category: "Vestido",
+        category: "Coleção Natal",
         sizes: ["Tamanho Único"],
         price: 199.90,
         soldOut: false,
@@ -289,7 +255,7 @@
       {
         id: "8",
         name: "conjunto modal premium pimenta",
-        category: "conjunto",
+        category: "Coleção Natal",
         sizes: ["Tamanho Único"],
         price: 229.90,
         soldOut: false,
@@ -298,7 +264,7 @@
       {
         id: "9",
         name: "vestido tomara tricô pimenta",
-        category: "vestido",
+        category: "Coleção Natal",
         sizes: ["Tamanho Único"],
         price: 199.90,
         soldOut: false,
@@ -307,7 +273,7 @@
       {
         id: "10",
         name: "conjunto canelado 3d",
-        category: "conjunto",
+        category: "Coleção Natal",
         sizes: ["Tamanho Único"],
         price: 229.90,
         soldOut: false,
@@ -316,460 +282,603 @@
       {
         id: "11",
         name: "conjunto mid Glamurosa duplo",
-        category: "conjunto",
+        category: "Coleção Natal",
         sizes: ["Tamanho Único"],
         price: 99.90,
         soldOut: false,
         images: ["./ba6b3eba-e9ac-4565-9543-3d7dd5475092.jpeg"]
+      },
+      {
+        id: "12",
+        name: "Conjunto tricô modal pimenta",
+        category: "Coleção Ano Novo",
+        sizes: ["Tamanho único"],
+        price: 199.90,
+        soldOut: false,
+        images: ["./e5893090-1ee6-45bc-a363-474161c5dde1.jpeg"]
+      },
+      {
+        id: "13",
+        name: "Conjunto poliamida",
+        category: "Coleção Ano Novo",
+        sizes: ["Tamanho único"],
+        price: 229.90,
+        soldOut: false,
+        images: ["./e20d1ebd-1810-402d-abd6-96527d0cc80a.jpeg"]
+      },
+      {
+        id: "14",
+        name: "Vestido canelado 3d",
+        category: "Coleção Ano Novo",
+        sizes: ["Tamanho único"],
+        price: 199.90,
+        soldOut: false,
+        images: ["./d7bea66b-9bc0-46e7-a44a-5aa1562c9521.jpeg"]
+      },
+      {
+        id: "15",
+        name: "Conjunto Pimenta",
+        category: "Coleção Ano Novo",
+        sizes: ["Tamanho único"],
+        price: 179.90,
+        soldOut: false,
+        images: ["./6b6da7a6-5c72-498c-b8a6-23d141a32e48.jpeg"]
+      },
+      {
+        id: "16",
+        name: "Conjunto Glamurosa forro duplo",
+        category: "Coleção Ano Novo",
+        sizes: ["Tamanho único"],
+        price: 99.90,
+        soldOut: false,
+        images: [
+          "./29e3e0da-2faf-44eb-8b1d-da4be24e18e7.jpeg",
+          "./556c45bd-e7d7-4592-b0af-707e2f591461.jpeg"
+        ]
+      },
+      {
+        id: "17",
+        name: "Biquíni beijinho glamurosa",
+        category: "Coleção Praia",
+        sizes: ["Tamanho Único"],
+        price: 179.90,
+        soldOut: false,
+        images: [
+          "./233ce8ef-26d5-4965-bb57-7612a20cf90c.jpeg",
+          "./e9f7e235-5c8a-430d-afc8-3d9b59492a6d.jpeg"
+        ]
+      },
+      {
+        id: "18",
+        name: "Biquíni trijunto glamurosa",
+        category: "Coleção Praia",
+        sizes: ["Tamanho Único"],
+        price: 179.90,
+        soldOut: false,
+        images: [
+          "./a1171c34-147a-41ba-a3e5-7c526f235a1a.jpeg",
+          "./0c95b763-ac61-4db9-90f3-0f0ee0308c4e.jpeg"
+        ]
+      },
+      {
+        id: "19",
+        name: "conjunto e cropd glamurosa",
+        category: "Coleção Praia",
+        sizes: ["Tamanho Único"],
+        price: 189.90,
+        soldOut: false,
+        images: [
+          "./29273fd4-562b-447d-9dd5-a8df2967bad2.jpeg",
+          "./33bd9c63-b4de-4959-906d-54fc4d160bb5.jpeg"
+        ]
       }
     ];
+          const STORAGE_KEYS = {
+      cart: "bloguerinha_cwb_cart_v1"
+    };
 
-    let customCategories = loadCustomCategories();
-    let products = [...DEFAULT_PRODUCTS];
-    let cart = [];
-    let selectedCategory = "Coleção Natal";
-    let selectedSizesByProduct = {};
-    let activeDetailImageIndex = 0;
-    let fullscreenImages = [];
-    let fullscreenIndex = 0;
-    let isLoggedIn = false;
-    let footerTapCount = 0;
-    let footerTapTimer = null;
+    const state = {
+      products: DEFAULT_PRODUCTS.map(p => ({ ...p, images: [...p.images], sizes: [...p.sizes] })),
+      cart: loadCart(),
+      selectedCategory: CATEGORIES[0],
+      search: "",
+      selectedSizesByProduct: {},
+      detailGallery: { images: [], index: 0 },
+      fullscreenGallery: { images: [], index: 0 }
+    };
 
-    function normalizeProduct(p) {
-      const imgs = Array.isArray(p.images) ? p.images.filter(Boolean) : (p.image ? [p.image] : []);
-      return { ...p, images: imgs, image: imgs[0] || "" };
-    }
-
-    function openDB() {
-      return new Promise((resolve, reject) => {
-        if (!window.indexedDB) { reject(new Error("Sem IndexedDB")); return; }
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = e => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function dbGet(key) {
+    function loadCart() {
       try {
-        const db = await openDB();
-        return await new Promise((resolve, reject) => {
-          const tx = db.transaction(DB_STORE, "readonly");
-          const req = tx.objectStore(DB_STORE).get(key);
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
-        });
+        const raw = localStorage.getItem(STORAGE_KEYS.cart);
+        return raw ? JSON.parse(raw) : [];
       } catch {
-        return null;
+        return [];
       }
     }
 
-    async function dbSet(key, val) {
+    function saveCart() {
       try {
-        const db = await openDB();
-        return await new Promise((resolve, reject) => {
-          const tx = db.transaction(DB_STORE, "readwrite");
-          const req = tx.objectStore(DB_STORE).put(val, key);
-          req.onsuccess = () => resolve(true);
-          req.onerror = () => reject(req.error);
-        });
-      } catch {
-        return false;
-      }
-    }
-
-    function loadCustomCategories() {
-      try {
-        const raw = localStorage.getItem(CUSTOM_CATS_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed.filter(Boolean) : [];
-      } catch { return []; }
-    }
-
-    function saveCustomCategories() {
-      try { localStorage.setItem(CUSTOM_CATS_KEY, JSON.stringify(customCategories)); } catch {}
-    }
-
-    function getAllCategories() {
-      const merged = [...BASE_CATEGORIES, ...customCategories, ...products.map(p => p.category || "Modinha")];
-      return [...new Set(merged.map(c => String(c || "").trim()).filter(Boolean))];
-    }
-
-    async function initProducts() {
-      const fromDb = await dbGet(STORAGE_KEY);
-      if (Array.isArray(fromDb) && fromDb.length) {
-        products = fromDb.map(normalizeProduct);
-      } else {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
-          const parsed = raw ? JSON.parse(raw) : null;
-          products = (Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_PRODUCTS).map(normalizeProduct);
-        } catch {
-          products = DEFAULT_PRODUCTS.map(normalizeProduct);
-        }
-      }
-      renderCategories();
-      renderProducts();
-    }
-
-    async function saveProducts() {
-      const normalized = products.map(normalizeProduct);
-      products = normalized;
-      const savedInDb = await dbSet(STORAGE_KEY, normalized);
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized)); } catch {}
-      if (!savedInDb) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
-          return true;
-        } catch {
-          alert("Não foi possível salvar mais fotos neste navegador.");
-          return false;
-        }
-      }
-      return true;
+        localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(state.cart));
+      } catch {}
     }
 
     function formatBRL(value) {
-      return Number(value || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-    }
-
-    function compressImageFile(file, maxWidth = 720, quality = 0.65) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxWidth / img.width);
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.max(1, Math.round(img.width * scale));
-            canvas.height = Math.max(1, Math.round(img.height * scale));
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.onerror = () => reject(new Error("Erro na imagem"));
-          img.src = String(reader.result || "");
-        };
-        reader.onerror = () => reject(new Error("Erro ao ler arquivo"));
-        reader.readAsDataURL(file);
+      return Number(value || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
       });
     }
-          function openFullscreenGallery(images, startIndex = 0) {
-      if (!images || !images.length) return;
-      fullscreenImages = images;
-      fullscreenIndex = Math.max(0, Math.min(startIndex, images.length - 1));
+
+    function getProductImages(product) {
+      if (Array.isArray(product.images) && product.images.length) {
+        return product.images.filter(Boolean);
+      }
+      return [BRAND_LOGO];
+    }
+
+    function getProductSizes(product) {
+      return Array.isArray(product.sizes) && product.sizes.length
+        ? product.sizes
+        : ["Tamanho Único"];
+    }
+
+    function getSelectedSize(product) {
+      const sizes = getProductSizes(product);
+      const chosen = state.selectedSizesByProduct[product.id];
+      return sizes.includes(chosen) ? chosen : sizes[0];
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = "";
+
+      CATEGORIES.forEach(category => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn" + (state.selectedCategory === category ? " active" : "");
+        btn.setAttribute("role", "tab");
+        btn.textContent = category;
+        btn.addEventListener("click", () => {
+          state.selectedCategory = category;
+          renderCategories();
+          renderProducts();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function getFilteredProducts() {
+      const term = state.search.trim().toLowerCase();
+      return state.products.filter(product => {
+        const matchCategory = term ? true : product.category === state.selectedCategory;
+        const matchSearch = !term
+          || product.name.toLowerCase().includes(term)
+          || product.category.toLowerCase().includes(term)
+          || getProductSizes(product).some(s => s.toLowerCase().includes(term));
+        return matchCategory && matchSearch;
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const heading = document.getElementById("catalogHeading");
+      const count = document.getElementById("catalogCount");
+      const list = getFilteredProducts();
+
+      heading.textContent = state.search.trim()
+        ? `Resultados para "${state.search.trim()}"`
+        : state.selectedCategory;
+      count.textContent = `${list.length} ${list.length === 1 ? "peça" : "peças"}`;
+
+      grid.innerHTML = "";
+      if (!list.length) {
+        grid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1;padding:18px 0;">Nenhuma peça encontrada nesta seção.</p>`;
+        return;
+      }
+
+      list.forEach(product => {
+        const imgs = getProductImages(product);
+        const sizes = getProductSizes(product);
+        const selectedSize = getSelectedSize(product);
+
+        const card = document.createElement("article");
+        card.className = "card" + (product.soldOut ? " sold-out" : "");
+
+        const clickArea = document.createElement("div");
+        clickArea.className = "card-click-area";
+        clickArea.addEventListener("click", () => openDetailModal(product.id));
+
+        const img = document.createElement("img");
+        img.src = imgs[0];
+        img.alt = product.name;
+        img.loading = "lazy";
+        clickArea.appendChild(img);
+
+        if (product.soldOut) {
+          const badge = document.createElement("span");
+          badge.className = "sold-out-badge";
+          badge.textContent = "Esgotado";
+          clickArea.appendChild(badge);
+        }
+
+        if (imgs.length > 1) {
+          const photoBadge = document.createElement("span");
+          photoBadge.className = "photo-count-badge";
+          photoBadge.textContent = `${imgs.length} fotos`;
+          clickArea.appendChild(photoBadge);
+        }
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+        body.innerHTML = `
+          <span class="card-cat">${product.category}</span>
+          <h2 class="card-title">${product.name}</h2>
+          <div class="price">${formatBRL(product.price)}</div>
+          ${product.soldOut ? `<div class="sold-out-text">Peça esgotada no momento</div>` : ""}
+        `;
+        clickArea.appendChild(body);
+        card.appendChild(clickArea);
+
+        const sizeBox = document.createElement("div");
+        sizeBox.className = "card-size-box";
+        const sizesRow = document.createElement("div");
+        sizesRow.className = "sizes-row";
+
+        sizes.forEach(size => {
+          const pill = document.createElement("button");
+          pill.type = "button";
+          pill.className = "size-pill" + (size === selectedSize ? " selected" : "");
+          pill.textContent = size;
+          pill.addEventListener("click", e => {
+            e.stopPropagation();
+            state.selectedSizesByProduct[product.id] = size;
+            renderProducts();
+          });
+          sizesRow.appendChild(pill);
+        });
+
+        sizeBox.appendChild(sizesRow);
+        card.appendChild(sizeBox);
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "btn btn-accent";
+        addBtn.textContent = product.soldOut ? "Esgotado" : "Adicionar ao carrinho";
+        addBtn.disabled = Boolean(product.soldOut);
+        addBtn.addEventListener("click", () => addToCart(product.id, getSelectedSize(product)));
+        actions.appendChild(addBtn);
+
+        const row = document.createElement("div");
+        row.className = "card-actions-row";
+
+        const detailBtn = document.createElement("button");
+        detailBtn.type = "button";
+        detailBtn.className = "btn";
+        detailBtn.style.flex = "1";
+        detailBtn.textContent = "Ver detalhes";
+        detailBtn.addEventListener("click", () => openDetailModal(product.id));
+
+        const waBtn = document.createElement("a");
+        waBtn.className = "btn btn-whatsapp";
+        waBtn.style.flex = "1";
+        waBtn.target = "_blank";
+        waBtn.rel = "noopener";
+        waBtn.textContent = "WhatsApp";
+        const singleMsg = encodeURIComponent(
+          `Olá, BLOGUERINHA CWB! Tenho interesse na peça: *${product.name}* (${getSelectedSize(product)}) - ${formatBRL(product.price)}.`
+        );
+        waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${singleMsg}`;
+
+        row.appendChild(detailBtn);
+        row.appendChild(waBtn);
+        actions.appendChild(row);
+        card.appendChild(actions);
+
+        grid.appendChild(card);
+      });
+    }
+
+    function openDetailModal(productId) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product) return;
+
+      const imgs = getProductImages(product);
+      const sizes = getProductSizes(product);
+      const selectedSize = getSelectedSize(product);
+      state.detailGallery = { images: imgs, index: 0 };
+
+      document.getElementById("detailTitle").textContent = product.name;
+      const body = document.getElementById("detailBody");
+
+      body.innerHTML = `
+        <div class="detail-img-wrap" id="detailImgWrap">
+          <img class="detail-img" id="detailMainImg" src="${imgs[0]}" alt="${product.name}" />
+          <span class="fullscreen-hint">🔍 Tela cheia</span>
+        </div>
+        <div class="thumbs-row" id="detailThumbs"></div>
+        <p class="card-cat">${product.category}</p>
+        <div class="price" style="margin:6px 0 10px;">${formatBRL(product.price)}</div>
+        ${product.soldOut ? `<div class="sold-out-text" style="margin-bottom:10px;">Peça esgotada no momento</div>` : ""}
+        <span class="field-label">Tamanho</span>
+        <div class="sizes-row" id="detailSizesRow" style="margin-bottom:14px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-accent" id="detailAddCartBtn" type="button" style="flex:1;" ${product.soldOut ? "disabled" : ""}>
+            ${product.soldOut ? "Esgotado" : "Adicionar ao carrinho"}
+          </button>
+          <a class="btn btn-whatsapp" id="detailWaBtn" target="_blank" rel="noopener" style="flex:1;">Pedir no WhatsApp</a>
+        </div>
+      `;
+
+      const thumbsEl = document.getElementById("detailThumbs");
+      if (imgs.length <= 1) {
+        thumbsEl.style.display = "none";
+      } else {
+        imgs.forEach((src, idx) => {
+          const thumb = document.createElement("button");
+          thumb.type = "button";
+          thumb.className = "thumb-btn" + (idx === 0 ? " active" : "");
+          thumb.innerHTML = `<img src="${src}" alt="Foto ${idx + 1}" />`;
+          thumb.addEventListener("click", () => {
+            state.detailGallery.index = idx;
+            document.getElementById("detailMainImg").src = src;
+            thumbsEl.querySelectorAll(".thumb-btn").forEach((el, i) => {
+              el.classList.toggle("active", i === idx);
+            });
+          });
+          thumbsEl.appendChild(thumb);
+        });
+      }
+
+      const sizesRow = document.getElementById("detailSizesRow");
+      sizes.forEach(size => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "size-pill" + (size === selectedSize ? " selected" : "");
+        pill.textContent = size;
+        pill.addEventListener("click", () => {
+          state.selectedSizesByProduct[product.id] = size;
+          sizesRow.querySelectorAll(".size-pill").forEach(el => {
+            el.classList.toggle("selected", el.textContent === size);
+          });
+          updateDetailWaLink(product);
+          renderProducts();
+        });
+        sizesRow.appendChild(pill);
+      });
+
+      function updateDetailWaLink(prod) {
+        const currentSize = getSelectedSize(prod);
+        const msg = encodeURIComponent(
+          `Olá, BLOGUERINHA CWB! Quero pedir a peça: *${prod.name}* (${currentSize}) - ${formatBRL(prod.price)}.`
+        );
+        document.getElementById("detailWaBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+      }
+
+      updateDetailWaLink(product);
+
+      document.getElementById("detailAddCartBtn").addEventListener("click", () => {
+        if (product.soldOut) return;
+        addToCart(product.id, getSelectedSize(product));
+        closeModal("detailModal");
+      });
+
+      document.getElementById("detailImgWrap").addEventListener("click", () => {
+        openFullscreenGallery(state.detailGallery.images, state.detailGallery.index);
+      });
+
+      openModal("detailModal");
+    }
+
+    function openFullscreenGallery(images, startIndex = 0) {
+      state.fullscreenGallery = {
+        images: images.length ? images : [BRAND_LOGO],
+        index: Math.max(0, Math.min(startIndex, images.length - 1))
+      };
       updateFullscreenView();
       document.getElementById("fullscreenModal").classList.add("open");
     }
 
     function updateFullscreenView() {
-      const total = fullscreenImages.length;
-      document.getElementById("fullscreenImg").src = fullscreenImages[fullscreenIndex];
-      document.getElementById("fullscreenCounter").textContent = `${fullscreenIndex + 1} / ${total}`;
-      document.getElementById("fullscreenControls").style.display = total > 1 ? "flex" : "none";
+      const { images, index } = state.fullscreenGallery;
+      document.getElementById("fullscreenImg").src = images[index];
+      document.getElementById("fullscreenCounter").textContent = `${index + 1} / ${images.length}`;
+      document.getElementById("fullscreenControls").style.display = images.length > 1 ? "flex" : "none";
     }
 
-    document.getElementById("closeFullscreenBtn").onclick = () => document.getElementById("fullscreenModal").classList.remove("open");
-    document.getElementById("fullscreenStage").onclick = e => {
-      if (e.target.id === "fullscreenStage") document.getElementById("fullscreenModal").classList.remove("open");
-    };
-    document.getElementById("prevFullscreenBtn").onclick = () => {
-      fullscreenIndex = (fullscreenIndex - 1 + fullscreenImages.length) % fullscreenImages.length;
+    function stepFullscreen(delta) {
+      const { images, index } = state.fullscreenGallery;
+      if (!images.length) return;
+      state.fullscreenGallery.index = (index + delta + images.length) % images.length;
       updateFullscreenView();
-    };
-    document.getElementById("nextFullscreenBtn").onclick = () => {
-      fullscreenIndex = (fullscreenIndex + 1) % fullscreenImages.length;
-      updateFullscreenView();
-    };
-
-    document.getElementById("openInstaAddressBtn").onclick = () => document.getElementById("instaModal").classList.add("open");
-    document.getElementById("closeInstaBtn").onclick = () => document.getElementById("instaModal").classList.remove("open");
-    document.getElementById("copyAddressBtn").onclick = async () => {
-      try { await navigator.clipboard.writeText(STORE_ADDRESS); alert("Informação copiada: " + STORE_ADDRESS); }
-      catch { alert("Informação: " + STORE_ADDRESS); }
-    };
-
-    function renderCategorySelect() {
-      const select = document.getElementById("pCategorySelect");
-      const currentVal = select.value;
-      const cats = getAllCategories();
-      select.innerHTML = "";
-      cats.forEach(cat => { const opt = document.createElement("option"); opt.value = cat; opt.textContent = cat; select.appendChild(opt); });
-      const customOpt = document.createElement("option"); customOpt.value = "__NEW__"; customOpt.textContent = "+ Nova categoria..."; select.appendChild(customOpt);
-      select.value = (currentVal && [...select.options].some(o => o.value === currentVal)) ? currentVal : "Coleção Natal";
-      toggleNewCategoryField();
-    }
-    function toggleNewCategoryField() {
-      document.getElementById("newCategoryBox").style.display = document.getElementById("pCategorySelect").value === "__NEW__" ? "block" : "none";
-    }
-    document.getElementById("pCategorySelect").onchange = toggleNewCategoryField;
-
-    function renderCategories() {
-      const bar = document.getElementById("categoryBar");
-      const cats = ["Todas", ...getAllCategories()];
-      if (!cats.includes(selectedCategory)) selectedCategory = "Todas";
-      bar.innerHTML = "";
-      cats.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.type = "button"; btn.setAttribute("role", "tab");
-        btn.setAttribute("aria-selected", String(cat === selectedCategory));
-        btn.className = "tab-btn" + (cat === selectedCategory ? " active" : "");
-        btn.textContent = cat;
-        btn.onclick = () => { selectedCategory = cat; renderCategories(); renderProducts(); };
-        bar.appendChild(btn);
-      });
     }
 
-    function openProductDetail(productId, imgIdx = 0) {
-      const p = products.find(item => item.id === productId);
-      if (!p) return;
-      const imgs = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : [BRAND_IMAGE]);
-      activeDetailImageIndex = imgs.length ? Math.max(0, Math.min(imgIdx, imgs.length - 1)) : 0;
-
-      const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ["Tamanho Único"];
-      if (!selectedSizesByProduct[p.id]) selectedSizesByProduct[p.id] = sizes[0];
-      document.getElementById("detailTitle").textContent = p.name;
-      const body = document.getElementById("detailBody");
-
-      const currentImg = imgs[activeDetailImageIndex] || BRAND_IMAGE;
-      const imgHtml = `<div class="detail-img-wrap" id="detailImgWrap"><img class="detail-img" src="${currentImg}" alt="${p.name}" /><span class="fullscreen-hint">🔍 Tela cheia</span></div>`;
-
-      const thumbsHtml = imgs.length > 1
-        ? `<div class="thumbs-row" id="detailThumbsRow">${imgs.map((src, i) => `<button type="button" class="thumb-btn ${i === activeDetailImageIndex ? "active" : ""}" data-idx="${i}"><img src="${src}" alt="Foto ${i + 1}" /></button>`).join("")}</div>`
-        : "";
-
-      const statusHtml = p.soldOut
-        ? `<div class="sold-out-text" style="font-size:0.95rem;margin-bottom:10px;">PEÇA ESGOTADA</div>`
-        : `<div class="price" style="font-size:1.2rem;margin-bottom:10px;">${formatBRL(p.price)}</div>`;
-
-      const fullscreenBtnHtml = `<button class="btn" id="detailFullscreenBtn" type="button" style="width:100%;">Ver foto em tela cheia (${activeDetailImageIndex + 1}/${imgs.length})</button>`;
-
-      const actionButtonsHtml = p.soldOut
-        ? `${fullscreenBtnHtml}<button class="btn btn-danger" type="button" disabled style="width:100%;">Peça esgotada</button>`
-        : `${fullscreenBtnHtml}<button class="btn btn-accent" id="detailAddBtn" type="button" style="width:100%;">Adicionar ao 🛒 (${selectedSizesByProduct[p.id]})</button>`;
-
-      body.innerHTML = `${imgHtml}${thumbsHtml}${statusHtml}<div class="sizes-row" id="detailSizesRow" style="margin-bottom:14px;"></div><div style="display:flex;flex-direction:column;gap:8px;">${actionButtonsHtml}</div>`;
-
-      body.querySelector("#detailImgWrap").onclick = () => openFullscreenGallery(imgs, activeDetailImageIndex);
-      body.querySelector("#detailFullscreenBtn").onclick = () => openFullscreenGallery(imgs, activeDetailImageIndex);
-
-      const thumbsRow = body.querySelector("#detailThumbsRow");
-      if (thumbsRow) {
-        thumbsRow.querySelectorAll(".thumb-btn").forEach(btn => {
-          btn.onclick = () => openProductDetail(p.id, Number(btn.dataset.idx));
-        });
-      }
-
-      const sizesRow = body.querySelector("#detailSizesRow");
-      sizes.forEach(sz => {
-        const pill = document.createElement("button");
-        pill.type = "button"; pill.className = "size-pill" + (selectedSizesByProduct[p.id] === sz ? " selected" : ""); pill.textContent = sz;
-        pill.onclick = () => { selectedSizesByProduct[p.id] = sz; renderProducts(); openProductDetail(p.id, activeDetailImageIndex); };
-        sizesRow.appendChild(pill);
-      });
-
-      if (!p.soldOut) {
-        body.querySelector("#detailAddBtn").onclick = () => { addToCart(p.id, selectedSizesByProduct[p.id]); document.getElementById("detailModal").classList.remove("open"); };
-      }
-      document.getElementById("detailModal").classList.add("open");
-    }
-    document.getElementById("closeDetailBtn").onclick = () => document.getElementById("detailModal").classList.remove("open");
-
-    function renderProducts() {
-      const grid = document.getElementById("productGrid");
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      const headingEl = document.getElementById("catalogHeading");
-      const countEl = document.getElementById("catalogCount");
-
-      const filtered = products.filter(p => {
-        const matchCat = selectedCategory === "Todas" || (p.category || "Modinha") === selectedCategory;
-        const matchText = !query || (p.name || "").toLowerCase().includes(query) || (p.category || "").toLowerCase().includes(query);
-        return matchCat && matchText;
-      });
-
-      headingEl.textContent = selectedCategory === "Todas" ? "Catálogo completo" : selectedCategory;
-      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "peça" : "peças"}`;
-
-      grid.innerHTML = "";
-      if (!filtered.length) { grid.innerHTML = "<p style='color:var(--muted);grid-column:1/-1;'>Nenhuma peça encontrada.</p>"; return; }
-      filtered.forEach(p => {
-        const imgs = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : [BRAND_IMAGE]);
-        const coverImg = imgs[0] || BRAND_IMAGE;
-        const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ["Tamanho Único"];
-        if (!selectedSizesByProduct[p.id]) selectedSizesByProduct[p.id] = sizes[0];
-        const card = document.createElement("article");
-        card.className = "card" + (p.soldOut ? " sold-out" : "");
-        const imgHtml = `<img src="${coverImg}" alt="${p.name}" />`;
-        const badgeHtml = p.soldOut ? `<span class="sold-out-badge">Esgotada</span>` : "";
-        const photoCountHtml = imgs.length > 1 ? `<span class="photo-count-badge">${imgs.length} fotos</span>` : "";
-        const priceHtml = p.soldOut ? `<div class="sold-out-text">Peça esgotada</div>` : `<div class="price">${formatBRL(p.price)}</div>`;
-        const buttonsHtml = p.soldOut
-          ? `<div class="card-actions-row"><button class="btn detail-btn" type="button" style="flex:1;">Ver foto</button><button class="btn btn-danger" type="button" disabled style="flex:1;">Esgotada</button></div>`
-          : `<div class="card-actions-row"><button class="btn detail-btn" type="button" style="flex:1;">Ver foto</button><button class="btn btn-accent add-btn" type="button" style="flex:1;">+ 🛒 (${selectedSizesByProduct[p.id]})</button></div>`;
-        card.innerHTML = `<div class="card-click-area">${badgeHtml}${photoCountHtml}${imgHtml}<div class="card-body"><span class="card-cat">${p.category || "Modinha"}</span><h2 class="card-title">${p.name}</h2>${priceHtml}</div></div><div class="card-size-box"><div class="sizes-row"></div></div><div class="card-actions">${buttonsHtml}</div>`;
-        const sizesRow = card.querySelector(".sizes-row");
-        sizes.forEach(sz => {
-          const pill = document.createElement("button");
-          pill.type = "button"; pill.className = "size-pill" + (selectedSizesByProduct[p.id] === sz ? " selected" : ""); pill.textContent = sz;
-          pill.onclick = e => { e.stopPropagation(); selectedSizesByProduct[p.id] = sz; renderProducts(); };
-          sizesRow.appendChild(pill);
-        });
-        card.querySelector(".card-click-area").onclick = () => openProductDetail(p.id, 0);
-        card.querySelector(".detail-btn").onclick = () => openFullscreenGallery(imgs, 0);
-        if (!p.soldOut) {
-          card.querySelector(".add-btn").onclick = () => addToCart(p.id, selectedSizesByProduct[p.id]);
-        }
-        grid.appendChild(card);
-      });
-    }
-
-    function addToCart(id, size) {
-      const product = products.find(p => p.id === id);
+    function addToCart(productId, size) {
+      const product = state.products.find(p => p.id === productId);
       if (!product || product.soldOut) return;
-      const key = `${id}__${size}`;
-      const existing = cart.find(c => c.key === key);
-      if (existing) existing.qty += 1;
-      else cart.push({ key, id: product.id, name: product.name, size, price: product.price, qty: 1 });
+
+      const chosenSize = size || getSelectedSize(product);
+      const existing = state.cart.find(item => item.id === product.id && item.size === chosenSize);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          id: product.id,
+          name: product.name,
+          size: chosenSize,
+          price: Number(product.price) || 0,
+          qty: 1
+        });
+      }
+      saveCart();
       renderCartBadge();
     }
-    function renderCartBadge() {
-      document.getElementById("cartCount").textContent = String(cart.reduce((acc, item) => acc + item.qty, 0));
+
+    function changeCartQty(index, delta) {
+      const item = state.cart[index];
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      saveCart();
+      renderCartBadge();
+      renderCartModal();
     }
+
+    function renderCartBadge() {
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = String(totalQty);
+    }
+
     function renderCartModal() {
       const container = document.getElementById("cartItems");
       const totalEl = document.getElementById("cartTotal");
-      if (!cart.length) { container.innerHTML = "<p style='color:var(--muted);'>Carrinho vazio.</p>"; totalEl.textContent = formatBRL(0); return; }
+
+      if (!state.cart.length) {
+        container.innerHTML = `<p style="color:var(--muted);padding:10px 0;">Seu carrinho está vazio.</p>`;
+        totalEl.textContent = formatBRL(0);
+        return;
+      }
+
       container.innerHTML = "";
       let total = 0;
-      cart.forEach(item => {
-        total += item.price * item.qty;
+
+      state.cart.forEach((item, idx) => {
+        const subtotal = item.price * item.qty;
+        total += subtotal;
+
         const row = document.createElement("div");
         row.className = "cart-item";
-        row.innerHTML = `<span>${item.qty}x ${item.name} <strong>(${item.size})</strong></span><div><strong>${formatBRL(item.price * item.qty)}</strong><button class="btn btn-danger" type="button" style="padding:3px 8px;margin-left:6px;">-</button></div>`;
-        row.querySelector("button").onclick = () => { if (item.qty > 1) item.qty -= 1; else cart = cart.filter(c => c.key !== item.key); renderCartBadge(); renderCartModal(); };
+        row.innerHTML = `
+          <div>
+            <strong>${item.name}</strong>
+            <div style="font-size:0.78rem;color:var(--muted);">${item.size} • ${formatBRL(item.price)} un.</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button class="btn" type="button" data-action="dec">-</button>
+            <span style="min-width:18px;text-align:center;font-weight:700;">${item.qty}</span>
+            <button class="btn" type="button" data-action="inc">+</button>
+            <button class="btn btn-danger" type="button" data-action="rm">×</button>
+          </div>
+        `;
+
+        row.querySelector('[data-action="dec"]').addEventListener("click", () => changeCartQty(idx, -1));
+        row.querySelector('[data-action="inc"]').addEventListener("click", () => changeCartQty(idx, 1));
+        row.querySelector('[data-action="rm"]').addEventListener("click", () => {
+          state.cart.splice(idx, 1);
+          saveCart();
+          renderCartBadge();
+          renderCartModal();
+        });
+
         container.appendChild(row);
       });
+
       totalEl.textContent = formatBRL(total);
     }
 
-    document.getElementById("cDeliveryType").onchange = e => { document.getElementById("addressFields").style.display = e.target.value.startsWith("Entrega") ? "flex" : "none"; };
-    document.getElementById("openCartBtn").onclick = () => { renderCartModal(); document.getElementById("cartModal").classList.add("open"); };
-    document.getElementById("closeCartBtn").onclick = () => document.getElementById("cartModal").classList.remove("open");
+    function toggleAddressFields() {
+      const type = document.getElementById("cDeliveryType").value;
+      const isDelivery = !type.toLowerCase().includes("retirada");
+      document.getElementById("addressFields").style.display = isDelivery ? "flex" : "none";
+      document.getElementById("cStreet").required = isDelivery;
+      document.getElementById("cNeighborhood").required = isDelivery;
+    }
 
-    document.getElementById("checkoutForm").onsubmit = e => {
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      renderCartModal();
+      toggleAddressFields();
+      openModal("cartModal");
+    });
+
+    document.getElementById("closeCartBtn").addEventListener("click", () => closeModal("cartModal"));
+    document.getElementById("closeDetailBtn").addEventListener("click", () => closeModal("detailModal"));
+    document.getElementById("openInstaAddressBtn").addEventListener("click", () => openModal("instaModal"));
+    document.getElementById("closeInstaBtn").addEventListener("click", () => closeModal("instaModal"));
+
+    document.getElementById("copyAddressBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("BLOGUERINHA CWB • @bloguerinha_cwb_vs • Curitiba - PR");
+        alert("Informação copiada!");
+      } catch {
+        alert("Curitiba - PR • @bloguerinha_cwb_vs");
+      }
+    });
+
+    document.getElementById("closeFullscreenBtn").addEventListener("click", () => {
+      document.getElementById("fullscreenModal").classList.remove("open");
+    });
+    document.getElementById("prevFullscreenBtn").addEventListener("click", () => stepFullscreen(-1));
+    document.getElementById("nextFullscreenBtn").addEventListener("click", () => stepFullscreen(1));
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("cDeliveryType").addEventListener("change", toggleAddressFields);
+
+    document.getElementById("checkoutForm").addEventListener("submit", e => {
       e.preventDefault();
-      if (!cart.length) { alert("Adicione uma peça no carrinho."); return; }
-      const customerName = document.getElementById("cName").value.trim();
+      if (!state.cart.length) {
+        alert("Adicione pelo menos uma peça ao carrinho antes de finalizar.");
+        return;
+      }
+
+      const name = document.getElementById("cName").value.trim();
       const deliveryType = document.getElementById("cDeliveryType").value;
       const street = document.getElementById("cStreet").value.trim();
       const neighborhood = document.getElementById("cNeighborhood").value.trim();
       const complement = document.getElementById("cComplement").value.trim();
       const payment = document.getElementById("cPayment").value;
-      if (deliveryType.startsWith("Entrega") && (!street || !neighborhood)) { alert("Preencha rua/número e bairro/cidade."); return; }
-      const itemsLines = cart.map(i => `- ${i.qty}x ${i.name} (Tam: ${i.size}) — ${formatBRL(i.price * i.qty)}`);
-      const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
-      let addressBlock = `*Recebimento:* ${deliveryType}`;
-      if (deliveryType.startsWith("Entrega")) { addressBlock += `\n*Endereço:* ${street}\n*Bairro/Cidade:* ${neighborhood}`; if (complement) addressBlock += `\n*Complemento/CEP:* ${complement}`; }
-      const msgLines = ["Olá! Pedido na BLOGUERINHA CWB:", "", "*Itens:*", ...itemsLines, "", `*Total:* ${formatBRL(total)}`, `*Cliente:* ${customerName}`, addressBlock, `*Pagamento:* ${payment}`];
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgLines.join("\n"))}`, "_blank", "noopener");
-    };
 
-    function openAdminModal() {
-      document.getElementById("loginForm").style.display = isLoggedIn ? "none" : "flex";
-      document.getElementById("adminPanelContent").style.display = isLoggedIn ? "block" : "none";
-      if (isLoggedIn) { renderCategorySelect(); renderAdminProducts(); }
-      document.getElementById("adminModal").classList.add("open");
-    }
+      const lines = state.cart.map(item =>
+        `• ${item.qty}x *${item.name}* (${item.size}) — ${formatBRL(item.price * item.qty)}`
+      );
+      const total = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
-    document.getElementById("secretFooterAdmin").onclick = () => {
-      footerTapCount += 1;
-      clearTimeout(footerTapTimer);
-      footerTapTimer = setTimeout(() => { footerTapCount = 0; }, 1600);
-      if (footerTapCount >= 5) {
-        footerTapCount = 0;
-        clearTimeout(footerTapTimer);
-        openAdminModal();
-      }
-    };
-    document.getElementById("closeAdminBtn").onclick = () => document.getElementById("adminModal").classList.remove("open");
-
-    document.getElementById("loginForm").onsubmit = e => {
-      e.preventDefault();
-      if (document.getElementById("adminUser").value.trim() === ADMIN_USER && document.getElementById("adminPass").value === ADMIN_PASS) {
-        isLoggedIn = true; document.getElementById("loginForm").style.display = "none"; document.getElementById("adminPanelContent").style.display = "block";
-        renderCategorySelect(); renderAdminProducts();
-      } else { alert("Usuário ou senha inválidos."); }
-    };
-
-    document.getElementById("addProductForm").onsubmit = async e => {
-      e.preventDefault();
-      const saveBtn = document.getElementById("saveProductBtn");
-      const name = document.getElementById("pName").value.trim();
-      const selectedCat = document.getElementById("pCategorySelect").value;
-      const newCatInput = document.getElementById("pNewCategory").value.trim();
-      let category = selectedCat;
-      if (selectedCat === "__NEW__") {
-        if (!newCatInput) { alert("Digite o nome da nova categoria."); return; }
-        category = newCatInput;
-        if (!getAllCategories().some(c => c.toLowerCase() === category.toLowerCase())) { customCategories.push(category); saveCustomCategories(); }
-      }
-      const soldOut = document.getElementById("pStatus").value === "sold_out";
-      const sizesRaw = document.getElementById("pSizes").value.trim();
-      const sizes = sizesRaw ? sizesRaw.split(",").map(s => s.trim()).filter(Boolean) : ["Tamanho Único"];
-      const price = parseFloat(document.getElementById("pPrice").value);
-      const urlRaw = document.getElementById("pImage").value.trim();
-      const urlList = urlRaw ? urlRaw.split(/[\n,]+/).map(u => u.trim()).filter(Boolean) : [];
-      const fileInput = document.getElementById("pFiles");
-      const files = fileInput && fileInput.files ? Array.from(fileInput.files) : [];
-      if (!name || isNaN(price)) return;
-
-      saveBtn.disabled = true;
-      saveBtn.textContent = "Salvando fotos...";
-      const uploadedImages = [];
-      for (const file of files) {
-        try {
-          const dataUrl = await compressImageFile(file);
-          if (dataUrl) uploadedImages.push(dataUrl);
-        } catch {}
+      let addressText = "Retirada na loja (Curitiba - PR)";
+      if (!deliveryType.toLowerCase().includes("retirada")) {
+        addressText = `${street} — ${neighborhood}${complement ? ` (${complement})` : ""}`;
       }
 
-      const images = [...uploadedImages, ...urlList];
-      const newProduct = { id: String(Date.now()), name, category, sizes, price, soldOut, images, image: images[0] || "" };
-      products.unshift(newProduct);
+      const message = [
+        "*NOVO PEDIDO — BLOGUERINHA CWB*",
+        "",
+        "*Cliente:* " + name,
+        "*Recebimento:* " + deliveryType,
+        "*Endereço:* " + addressText,
+        "*Pagamento:* " + payment,
+        "",
+        "*Itens:*",
+        ...lines,
+        "",
+        "*Total:* " + formatBRL(total)
+      ].join("\n");
 
-      const ok = await saveProducts();
-      saveBtn.disabled = false;
-      saveBtn.textContent = "Salvar peça";
-      if (!ok) { products.shift(); return; }
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    });
 
-      e.target.reset();
-      document.getElementById("pSizes").value = "Tamanho Único"; document.getElementById("pStatus").value = "available";
-      renderCategorySelect(); renderCategories(); renderProducts(); renderAdminProducts();
-    };
-
-    function renderAdminProducts() {
-      const list = document.getElementById("adminProductList");
-      list.innerHTML = "";
-      products.forEach(p => {
-        const imgsCount = (Array.isArray(p.images) ? p.images.length : (p.image ? 1 : 0));
-        const item = document.createElement("div");
-        item.className = "admin-item";
-        const statusLabel = p.soldOut ? " • ESGOTADA" : " • Disponível";
-        const toggleText = p.soldOut ? "Marcar disponível" : "Peça esgotada";
-        item.innerHTML = `<div><strong>${p.name}</strong><br /><span style="color:var(--muted);">${p.category || "Modinha"} • ${(p.sizes || []).join(", ")} • ${formatBRL(p.price)} • ${imgsCount} foto(s)</span><strong style="color:${p.soldOut ? "#b92527" : "#15733b"};">${statusLabel}</strong></div><div class="admin-item-btns"><button class="btn btn-warning toggle-soldout-btn" type="button">${toggleText}</button><button class="btn btn-danger delete-btn" type="button">Excluir</button></div>`;
-        item.querySelector(".toggle-soldout-btn").onclick = async () => { p.soldOut = !p.soldOut; if (p.soldOut) { cart = cart.filter(c => c.id !== p.id); renderCartBadge(); } await saveProducts(); renderProducts(); renderAdminProducts(); };
-        item.querySelector(".delete-btn").onclick = async () => { products = products.filter(x => x.id !== p.id); cart = cart.filter(c => c.id !== p.id); await saveProducts(); renderCartBadge(); renderCategories(); renderProducts(); renderAdminProducts(); };
-        list.appendChild(item);
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
       });
-    }
+    });
 
-    document.getElementById("searchInput").oninput = renderProducts;
+    renderCategories();
+    renderProducts();
     renderCartBadge();
-    initProducts();
   </script>
 </body>
 </html>
