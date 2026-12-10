@@ -46,17 +46,179 @@
     .section-count { font-size:0.78rem; color:var(--muted); }
     .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
     @media (min-width:760px) { .grid { grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:16px; } .hero-banner { padding:24px; } .hero-headline { font-size:1.65rem; } }
-    .card { background:var(--surface); border:1px solid var(--
-                                                                <script>
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+    .card.sold-out { opacity:0.82; }
+    .card-click-area { cursor:pointer; display:flex; flex-direction:column; flex:1; position:relative; }
+    .card img { width:100%; height:195px; object-fit:cover; background:var(--surface-2); display:block; }
+    @media (min-width:760px) { .card img { height:235px; } }
+    .sold-out-badge { position:absolute; top:8px; left:8px; background:rgba(224,82,82,0.95); color:#ffffff; font-size:0.68rem; font-weight:900; letter-spacing:0.06em; padding:4px 8px; border-radius:7px; text-transform:uppercase; }
+    .photo-count-badge { position:absolute; top:8px; right:8px; background:rgba(7,8,11,0.86); color:#ffffff; border:1px solid var(--border); font-size:0.68rem; font-weight:800; padding:3px 7px; border-radius:7px; }
+    .card-body { padding:10px 10px 4px; display:flex; flex-direction:column; gap:3px; flex:1; }
+    .card-cat { font-size:0.68rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; font-weight:700; }
+    .card-title { font-size:0.88rem; font-weight:700; line-height:1.25; }
+    .price { font-size:0.98rem; font-weight:800; color:var(--accent); margin-top:2px; }
+    .sold-out-text { color:#ff8c8c; font-size:0.76rem; font-weight:800; margin-top:2px; }
+    .card-size-box { padding:4px 10px 6px; }
+    .sizes-row { display:flex; gap:5px; flex-wrap:wrap; }
+    .size-pill { border:1px solid var(--border); background:var(--surface-2); color:var(--text); padding:4px 8px; border-radius:7px; font-size:0.74rem; font-weight:700; cursor:pointer; }
+    .size-pill.selected { background:var(--accent); color:#07080b; border-color:var(--accent); font-weight:800; }
+    .card-actions { padding:4px 10px 10px; display:flex; flex-direction:column; gap:6px; }
+    .card-actions .btn { padding:7px 9px; font-size:0.76rem; border-radius:8px; }
+    .card-actions-row { display:flex; gap:6px; }
+    .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.78); display:none; align-items:center; justify-content:center; padding:16px; z-index:40; }
+    .modal-backdrop.open { display:flex; }
+    .modal { width:100%; max-width:520px; max-height:90vh; overflow-y:auto; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px; }
+    .modal-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:8px; }
+    .detail-img-wrap { position:relative; margin-bottom:10px; cursor:zoom-in; }
+    .detail-img { width:100%; max-height:340px; object-fit:cover; border-radius:12px; background:var(--surface-2); display:block; }
+    .fullscreen-hint { position:absolute; bottom:10px; right:10px; background:rgba(7,8,11,0.86); color:#ffffff; border:1px solid var(--border); font-size:0.75rem; font-weight:700; padding:5px 9px; border-radius:8px; }
+    .thumbs-row { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:12px; }
+    .thumb-btn { width:56px; height:56px; padding:0; border-radius:8px; overflow:hidden; border:2px solid transparent; background:var(--surface-2); cursor:pointer; flex-shrink:0; }
+    .thumb-btn.active { border-color:var(--accent); }
+    .thumb-btn img { width:100%; height:100%; object-fit:cover; display:block; }
+    .fullscreen-backdrop { position:fixed; inset:0; background:#000000; display:none; flex-direction:column; justify-content:space-between; z-index:90; }
+    .fullscreen-backdrop.open { display:flex; }
+    .fullscreen-top { display:flex; justify-content:space-between; align-items:center; padding:14px 16px; background:rgba(0,0,0,0.75); border-bottom:1px solid var(--border); }
+    .fullscreen-stage { flex:1; display:flex; align-items:center; justify-content:center; padding:12px; overflow:hidden; }
+    .fullscreen-stage img { max-width:100%; max-height:100%; object-fit:contain; }
+    .fullscreen-bottom { display:flex; justify-content:center; align-items:center; gap:12px; padding:14px 16px; background:rgba(0,0,0,0.75); border-top:1px solid var(--border); }
+    .form-grid { display:flex; flex-direction:column; gap:10px; }
+    .field-label { font-size:0.8rem; color:var(--muted); margin-bottom:3px; display:block; }
+    .section-divider { margin:12px 0 6px; padding-top:10px; border-top:1px solid var(--border); font-size:0.9rem; font-weight:700; color:var(--accent); }
+    .admin-list { margin-top:16px; display:flex; flex-direction:column; gap:8px; }
+    .admin-item { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; background:var(--surface-2); padding:10px; border-radius:10px; font-size:0.85rem; }
+    .admin-item-btns { display:flex; gap:6px; flex-wrap:wrap; }
+    .cart-item { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border); font-size:0.88rem; }
+    footer { text-align:center; color:var(--muted); font-size:0.78rem; padding:20px 16px; border-top:1px solid var(--border); }
+    .secret-footer-brand { cursor:pointer; user-select:none; color:var(--text); font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">BLOGUERINHA CWB • COLEÇÃO NATAL • ENTREGA RÁPIDA</div>
+  <header>
+    <div class="topbar">
+      <div class="brand-box">
+        <img class="header-logo js-brand-logo" src="./02cddf74-047c-460f-a43f-31c77752041c.jpeg" alt="Logo Blogueirinha CWB" />
+        <span class="brand-title">BLOGUERINHA CWB</span>
+      </div>
+      <div class="actions">
+        <button class="btn btn-accent cart-icon-btn" id="openCartBtn" type="button" aria-label="Carrinho">
+          <span>🛒</span><span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="search-strip">
+      <input class="input" id="searchInput" type="search" placeholder="O que você procura hoje?" />
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero-banner">
+      <div class="hero-top">
+        <img class="hero-emblem" src="./02cddf74-047c-460f-a43f-31c77752041c.jpeg" alt="Blogueirinha CWB" />
+        <div>
+          <div class="hero-tag">BLOGUERINHA CWB • CURITIBA</div>
+          <h1 class="hero-headline">LOOKS QUE VIRAM TENDÊNCIA.</h1>
+        </div>
+      </div>
+      <p class="hero-sub">Coleção Natal disponível, envio rápido e pedido direto pelo WhatsApp.</p>
+      <div class="hero-actions">
+        <button class="btn insta-btn" id="openInstaAddressBtn" type="button">@blogueirinha_cwb • Loja e Endereço</button>
+        <a class="btn btn-whatsapp" href="https://wa.me/5541996421026" target="_blank" rel="noopener">Falar com a loja</a>
+      </div>
+    </section>
+    <div class="categories" id="categoryBar" role="tablist"></div>
+    <div class="section-head">
+      <span class="section-title" id="catalogHeading">Coleção Natal</span>
+      <span class="section-count" id="catalogCount"></span>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </main>
+  <footer><span class="secret-footer-brand" id="secretFooterAdmin">BLOGUERINHA CWB</span> • @blogueirinha_cwb • Curitiba - PR</footer>
+
+  <div class="modal-backdrop" id="instaModal">
+    <div class="modal">
+      <div class="modal-head"><h3>@blogueirinha_cwb</h3><button class="btn" id="closeInstaBtn" type="button">Fechar</button></div>
+      <div class="address-box"><span class="field-label">Atendimento / Região</span><strong>Curitiba - PR</strong></div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a class="btn btn-accent" href="https://www.instagram.com/" target="_blank" rel="noopener" style="width:100%;">Abrir no Instagram</a>
+        <button class="btn" id="copyAddressBtn" type="button" style="width:100%;">Copiar informação</button>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Curitiba+PR" target="_blank" rel="noopener" style="width:100%;">Abrir no mapa</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal"><div class="modal-head"><h3 id="detailTitle">Peça</h3><button class="btn" id="closeDetailBtn" type="button">Fechar</button></div><div id="detailBody"></div></div>
+  </div>
+
+  <div class="fullscreen-backdrop" id="fullscreenModal">
+    <div class="fullscreen-top">
+      <span id="fullscreenCounter" style="font-size:0.85rem;font-weight:700;">1 / 1</span>
+      <button class="btn btn-accent" id="closeFullscreenBtn" type="button">Fechar tela cheia</button>
+    </div>
+    <div class="fullscreen-stage" id="fullscreenStage">
+      <img id="fullscreenImg" src="" alt="Foto em tela cheia" />
+    </div>
+    <div class="fullscreen-bottom" id="fullscreenControls">
+      <button class="btn" id="prevFullscreenBtn" type="button">◀ Anterior</button>
+      <button class="btn" id="nextFullscreenBtn" type="button">Próxima ▶</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <div class="modal-head"><h3>🛒 Carrinho</h3><button class="btn" id="closeCartBtn" type="button">Fechar</button></div>
+      <div id="cartItems"></div>
+      <div style="margin-top:12px;display:flex;justify-content:space-between;font-weight:800;"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+      <form id="checkoutForm" class="form-grid">
+        <div class="section-divider">Entrega ou Retirada</div>
+        <div><label class="field-label" for="cName">Nome *</label><input class="input" id="cName" type="text" required placeholder="Seu nome" /></div>
+        <div><label class="field-label" for="cDeliveryType">Recebimento *</label><select class="select" id="cDeliveryType"><option value="Entrega (Motoboy / Correios)">Entrega</option><option value="Retirada na loja">Retirada na loja</option></select></div>
+        <div id="addressFields" class="form-grid">
+          <div><label class="field-label" for="cStreet">Rua e número *</label><input class="input" id="cStreet" type="text" placeholder="Rua e número" /></div>
+          <div><label class="field-label" for="cNeighborhood">Bairro e Cidade *</label><input class="input" id="cNeighborhood" type="text" placeholder="Bairro e Cidade" /></div>
+          <div><label class="field-label" for="cComplement">Complemento / CEP</label><input class="input" id="cComplement" type="text" placeholder="Opcional" /></div>
+        </div>
+        <div><label class="field-label" for="cPayment">Pagamento *</label><select class="select" id="cPayment"><option value="Pix">Pix</option><option value="Cartão de Crédito">Cartão de Crédito</option><option value="Cartão de Débito">Cartão de Débito</option><option value="Dinheiro">Dinheiro</option></select></div>
+        <button class="btn btn-whatsapp" type="submit" style="width:100%;margin-top:6px;">Finalizar pedido no WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <div class="modal-head"><h3>Painel Admin</h3><button class="btn" id="closeAdminBtn" type="button">Fechar</button></div>
+      <form id="loginForm" class="form-grid">
+        <div><label class="field-label" for="adminUser">Usuário</label><input class="input" id="adminUser" type="text" required autocomplete="username" /></div>
+        <div><label class="field-label" for="adminPass">Senha</label><input class="input" id="adminPass" type="password" required autocomplete="current-password" /></div>
+        <button class="btn btn-accent" type="submit">Entrar</button>
+      </form>
+      <div id="adminPanelContent" style="display:none;">
+        <form id="addProductForm" class="form-grid">
+          <div><label class="field-label" for="pName">Nome da peça</label><input class="input" id="pName" type="text" required placeholder="Ex: Conjunto Blogueirinha" /></div>
+          <div><label class="field-label" for="pCategorySelect">Categoria</label><select class="select" id="pCategorySelect"></select></div>
+          <div id="newCategoryBox" style="display:none;"><label class="field-label" for="pNewCategory">Nome da nova categoria</label><input class="input" id="pNewCategory" type="text" placeholder="Ex: Coleção Ano Novo, Modinha" /></div>
+          <div><label class="field-label" for="pStatus">Disponibilidade da peça</label><select class="select" id="pStatus"><option value="available">Disponível</option><option value="sold_out">Peça esgotada</option></select></div>
+          <div><label class="field-label" for="pSizes">Tamanhos (separados por vírgula)</label><input class="input" id="pSizes" type="text" value="Tamanho Único" /></div>
+          <div><label class="field-label" for="pPrice">Preço (R$)</label><input class="input" id="pPrice" type="number" step="0.01" min="0" required placeholder="199.99" /></div>
+          <div><label class="field-label" for="pFiles">Fotos da galeria (selecione 1 ou várias)</label><input class="input" id="pFiles" type="file" accept="image/*" multiple /></div>
+          <div><label class="field-label" for="pImage">URLs das fotos (opcional, separadas por vírgula ou linha)</label><textarea class="textarea" id="pImage" rows="2" placeholder="https://foto1.jpg, https://foto2.jpg"></textarea></div>
+          <button class="btn btn-accent" id="saveProductBtn" type="submit">Salvar peça</button>
+        </form>
+        <div class="admin-list" id="adminProductList"></div>
+      </div>
+    </div>
+  </div>
+    <script>
     const WHATSAPP_NUMBER = "5541996421026";
     const STORE_ADDRESS = "Curitiba - PR";
     const BRAND_IMAGE = "./02cddf74-047c-460f-a43f-31c77752041c.jpeg";
     const ADMIN_USER = "admin";
     const ADMIN_PASS = "1234";
-    const STORAGE_KEY = "blogerinha_cwb_catalogo_v1";
-    const LEGACY_STORAGE_KEY = "blogerinha_cwb_catalogo_v0";
+    const STORAGE_KEY = "blogerinha_cwb_catalogo_v2";
+    const LEGACY_STORAGE_KEY = "blogerinha_cwb_catalogo_v1";
     const CUSTOM_CATS_KEY = "blogerinha_cwb_categorias_v1";
-    const DB_NAME = "blogerinha_cwb_db";
+    const DB_NAME = "blogerinha_cwb_db_v2";
     const DB_STORE = "kv_store";
     const BASE_CATEGORIES = ["Coleção Natal", "Coleção Ano Novo", "Modinha"];
 
@@ -203,4 +365,357 @@
     async function saveProducts() {
       const normalized = products.map(normalizeProduct);
       products = normalized;
-      
+      const savedInDb = await dbSet(STORAGE_KEY, normalized);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized)); } catch {}
+      if (!savedInDb) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+          return true;
+        } catch {
+          alert("Não foi possível salvar mais fotos neste navegador.");
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function formatBRL(value) {
+      return Number(value || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function compressImageFile(file, maxWidth = 720, quality = 0.65) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => reject(new Error("Erro na imagem"));
+          img.src = String(reader.result || "");
+        };
+        reader.onerror = () => reject(new Error("Erro ao ler arquivo"));
+        reader.readAsDataURL(file);
+      });
+    }
+          function openFullscreenGallery(images, startIndex = 0) {
+      if (!images || !images.length) return;
+      fullscreenImages = images;
+      fullscreenIndex = Math.max(0, Math.min(startIndex, images.length - 1));
+      updateFullscreenView();
+      document.getElementById("fullscreenModal").classList.add("open");
+    }
+
+    function updateFullscreenView() {
+      const total = fullscreenImages.length;
+      document.getElementById("fullscreenImg").src = fullscreenImages[fullscreenIndex];
+      document.getElementById("fullscreenCounter").textContent = `${fullscreenIndex + 1} / ${total}`;
+      document.getElementById("fullscreenControls").style.display = total > 1 ? "flex" : "none";
+    }
+
+    document.getElementById("closeFullscreenBtn").onclick = () => document.getElementById("fullscreenModal").classList.remove("open");
+    document.getElementById("fullscreenStage").onclick = e => {
+      if (e.target.id === "fullscreenStage") document.getElementById("fullscreenModal").classList.remove("open");
+    };
+    document.getElementById("prevFullscreenBtn").onclick = () => {
+      fullscreenIndex = (fullscreenIndex - 1 + fullscreenImages.length) % fullscreenImages.length;
+      updateFullscreenView();
+    };
+    document.getElementById("nextFullscreenBtn").onclick = () => {
+      fullscreenIndex = (fullscreenIndex + 1) % fullscreenImages.length;
+      updateFullscreenView();
+    };
+
+    document.getElementById("openInstaAddressBtn").onclick = () => document.getElementById("instaModal").classList.add("open");
+    document.getElementById("closeInstaBtn").onclick = () => document.getElementById("instaModal").classList.remove("open");
+    document.getElementById("copyAddressBtn").onclick = async () => {
+      try { await navigator.clipboard.writeText(STORE_ADDRESS); alert("Informação copiada: " + STORE_ADDRESS); }
+      catch { alert("Informação: " + STORE_ADDRESS); }
+    };
+
+    function renderCategorySelect() {
+      const select = document.getElementById("pCategorySelect");
+      const currentVal = select.value;
+      const cats = getAllCategories();
+      select.innerHTML = "";
+      cats.forEach(cat => { const opt = document.createElement("option"); opt.value = cat; opt.textContent = cat; select.appendChild(opt); });
+      const customOpt = document.createElement("option"); customOpt.value = "__NEW__"; customOpt.textContent = "+ Nova categoria..."; select.appendChild(customOpt);
+      select.value = (currentVal && [...select.options].some(o => o.value === currentVal)) ? currentVal : "Coleção Natal";
+      toggleNewCategoryField();
+    }
+    function toggleNewCategoryField() {
+      document.getElementById("newCategoryBox").style.display = document.getElementById("pCategorySelect").value === "__NEW__" ? "block" : "none";
+    }
+    document.getElementById("pCategorySelect").onchange = toggleNewCategoryField;
+
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      const cats = ["Todas", ...getAllCategories()];
+      if (!cats.includes(selectedCategory)) selectedCategory = "Todas";
+      bar.innerHTML = "";
+      cats.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(cat === selectedCategory));
+        btn.className = "tab-btn" + (cat === selectedCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => { selectedCategory = cat; renderCategories(); renderProducts(); };
+        bar.appendChild(btn);
+      });
+    }
+
+    function openProductDetail(productId, imgIdx = 0) {
+      const p = products.find(item => item.id === productId);
+      if (!p) return;
+      const imgs = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : [BRAND_IMAGE]);
+      activeDetailImageIndex = imgs.length ? Math.max(0, Math.min(imgIdx, imgs.length - 1)) : 0;
+
+      const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ["Tamanho Único"];
+      if (!selectedSizesByProduct[p.id]) selectedSizesByProduct[p.id] = sizes[0];
+      document.getElementById("detailTitle").textContent = p.name;
+      const body = document.getElementById("detailBody");
+
+      const currentImg = imgs[activeDetailImageIndex] || BRAND_IMAGE;
+      const imgHtml = `<div class="detail-img-wrap" id="detailImgWrap"><img class="detail-img" src="${currentImg}" alt="${p.name}" /><span class="fullscreen-hint">🔍 Tela cheia</span></div>`;
+
+      const thumbsHtml = imgs.length > 1
+        ? `<div class="thumbs-row" id="detailThumbsRow">${imgs.map((src, i) => `<button type="button" class="thumb-btn ${i === activeDetailImageIndex ? "active" : ""}" data-idx="${i}"><img src="${src}" alt="Foto ${i + 1}" /></button>`).join("")}</div>`
+        : "";
+
+      const statusHtml = p.soldOut
+        ? `<div class="sold-out-text" style="font-size:0.95rem;margin-bottom:10px;">PEÇA ESGOTADA</div>`
+        : `<div class="price" style="font-size:1.2rem;margin-bottom:10px;">${formatBRL(p.price)}</div>`;
+
+      const fullscreenBtnHtml = `<button class="btn" id="detailFullscreenBtn" type="button" style="width:100%;">Ver foto em tela cheia (${activeDetailImageIndex + 1}/${imgs.length})</button>`;
+
+      const actionButtonsHtml = p.soldOut
+        ? `${fullscreenBtnHtml}<button class="btn btn-danger" type="button" disabled style="width:100%;">Peça esgotada</button>`
+        : `${fullscreenBtnHtml}<button class="btn btn-accent" id="detailAddBtn" type="button" style="width:100%;">Adicionar ao 🛒 (${selectedSizesByProduct[p.id]})</button>`;
+
+      body.innerHTML = `${imgHtml}${thumbsHtml}${statusHtml}<div class="sizes-row" id="detailSizesRow" style="margin-bottom:14px;"></div><div style="display:flex;flex-direction:column;gap:8px;">${actionButtonsHtml}</div>`;
+
+      body.querySelector("#detailImgWrap").onclick = () => openFullscreenGallery(imgs, activeDetailImageIndex);
+      body.querySelector("#detailFullscreenBtn").onclick = () => openFullscreenGallery(imgs, activeDetailImageIndex);
+
+      const thumbsRow = body.querySelector("#detailThumbsRow");
+      if (thumbsRow) {
+        thumbsRow.querySelectorAll(".thumb-btn").forEach(btn => {
+          btn.onclick = () => openProductDetail(p.id, Number(btn.dataset.idx));
+        });
+      }
+
+      const sizesRow = body.querySelector("#detailSizesRow");
+      sizes.forEach(sz => {
+        const pill = document.createElement("button");
+        pill.type = "button"; pill.className = "size-pill" + (selectedSizesByProduct[p.id] === sz ? " selected" : ""); pill.textContent = sz;
+        pill.onclick = () => { selectedSizesByProduct[p.id] = sz; renderProducts(); openProductDetail(p.id, activeDetailImageIndex); };
+        sizesRow.appendChild(pill);
+      });
+
+      if (!p.soldOut) {
+        body.querySelector("#detailAddBtn").onclick = () => { addToCart(p.id, selectedSizesByProduct[p.id]); document.getElementById("detailModal").classList.remove("open"); };
+      }
+      document.getElementById("detailModal").classList.add("open");
+    }
+    document.getElementById("closeDetailBtn").onclick = () => document.getElementById("detailModal").classList.remove("open");
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const headingEl = document.getElementById("catalogHeading");
+      const countEl = document.getElementById("catalogCount");
+
+      const filtered = products.filter(p => {
+        const matchCat = selectedCategory === "Todas" || (p.category || "Modinha") === selectedCategory;
+        const matchText = !query || (p.name || "").toLowerCase().includes(query) || (p.category || "").toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      headingEl.textContent = selectedCategory === "Todas" ? "Catálogo completo" : selectedCategory;
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "peça" : "peças"}`;
+
+      grid.innerHTML = "";
+      if (!filtered.length) { grid.innerHTML = "<p style='color:var(--muted);grid-column:1/-1;'>Nenhuma peça encontrada.</p>"; return; }
+      filtered.forEach(p => {
+        const imgs = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : [BRAND_IMAGE]);
+        const coverImg = imgs[0] || BRAND_IMAGE;
+        const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ["Tamanho Único"];
+        if (!selectedSizesByProduct[p.id]) selectedSizesByProduct[p.id] = sizes[0];
+        const card = document.createElement("article");
+        card.className = "card" + (p.soldOut ? " sold-out" : "");
+        const imgHtml = `<img src="${coverImg}" alt="${p.name}" />`;
+        const badgeHtml = p.soldOut ? `<span class="sold-out-badge">Esgotada</span>` : "";
+        const photoCountHtml = imgs.length > 1 ? `<span class="photo-count-badge">${imgs.length} fotos</span>` : "";
+        const priceHtml = p.soldOut ? `<div class="sold-out-text">Peça esgotada</div>` : `<div class="price">${formatBRL(p.price)}</div>`;
+        const buttonsHtml = p.soldOut
+          ? `<div class="card-actions-row"><button class="btn detail-btn" type="button" style="flex:1;">Ver foto</button><button class="btn btn-danger" type="button" disabled style="flex:1;">Esgotada</button></div>`
+          : `<div class="card-actions-row"><button class="btn detail-btn" type="button" style="flex:1;">Ver foto</button><button class="btn btn-accent add-btn" type="button" style="flex:1;">+ 🛒 (${selectedSizesByProduct[p.id]})</button></div>`;
+        card.innerHTML = `<div class="card-click-area">${badgeHtml}${photoCountHtml}${imgHtml}<div class="card-body"><span class="card-cat">${p.category || "Modinha"}</span><h2 class="card-title">${p.name}</h2>${priceHtml}</div></div><div class="card-size-box"><div class="sizes-row"></div></div><div class="card-actions">${buttonsHtml}</div>`;
+        const sizesRow = card.querySelector(".sizes-row");
+        sizes.forEach(sz => {
+          const pill = document.createElement("button");
+          pill.type = "button"; pill.className = "size-pill" + (selectedSizesByProduct[p.id] === sz ? " selected" : ""); pill.textContent = sz;
+          pill.onclick = e => { e.stopPropagation(); selectedSizesByProduct[p.id] = sz; renderProducts(); };
+          sizesRow.appendChild(pill);
+        });
+        card.querySelector(".card-click-area").onclick = () => openProductDetail(p.id, 0);
+        card.querySelector(".detail-btn").onclick = () => openFullscreenGallery(imgs, 0);
+        if (!p.soldOut) {
+          card.querySelector(".add-btn").onclick = () => addToCart(p.id, selectedSizesByProduct[p.id]);
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    function addToCart(id, size) {
+      const product = products.find(p => p.id === id);
+      if (!product || product.soldOut) return;
+      const key = `${id}__${size}`;
+      const existing = cart.find(c => c.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ key, id: product.id, name: product.name, size, price: product.price, qty: 1 });
+      renderCartBadge();
+    }
+    function renderCartBadge() {
+      document.getElementById("cartCount").textContent = String(cart.reduce((acc, item) => acc + item.qty, 0));
+    }
+    function renderCartModal() {
+      const container = document.getElementById("cartItems");
+      const totalEl = document.getElementById("cartTotal");
+      if (!cart.length) { container.innerHTML = "<p style='color:var(--muted);'>Carrinho vazio.</p>"; totalEl.textContent = formatBRL(0); return; }
+      container.innerHTML = "";
+      let total = 0;
+      cart.forEach(item => {
+        total += item.price * item.qty;
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `<span>${item.qty}x ${item.name} <strong>(${item.size})</strong></span><div><strong>${formatBRL(item.price * item.qty)}</strong><button class="btn btn-danger" type="button" style="padding:3px 8px;margin-left:6px;">-</button></div>`;
+        row.querySelector("button").onclick = () => { if (item.qty > 1) item.qty -= 1; else cart = cart.filter(c => c.key !== item.key); renderCartBadge(); renderCartModal(); };
+        container.appendChild(row);
+      });
+      totalEl.textContent = formatBRL(total);
+    }
+
+    document.getElementById("cDeliveryType").onchange = e => { document.getElementById("addressFields").style.display = e.target.value.startsWith("Entrega") ? "flex" : "none"; };
+    document.getElementById("openCartBtn").onclick = () => { renderCartModal(); document.getElementById("cartModal").classList.add("open"); };
+    document.getElementById("closeCartBtn").onclick = () => document.getElementById("cartModal").classList.remove("open");
+
+    document.getElementById("checkoutForm").onsubmit = e => {
+      e.preventDefault();
+      if (!cart.length) { alert("Adicione uma peça no carrinho."); return; }
+      const customerName = document.getElementById("cName").value.trim();
+      const deliveryType = document.getElementById("cDeliveryType").value;
+      const street = document.getElementById("cStreet").value.trim();
+      const neighborhood = document.getElementById("cNeighborhood").value.trim();
+      const complement = document.getElementById("cComplement").value.trim();
+      const payment = document.getElementById("cPayment").value;
+      if (deliveryType.startsWith("Entrega") && (!street || !neighborhood)) { alert("Preencha rua/número e bairro/cidade."); return; }
+      const itemsLines = cart.map(i => `- ${i.qty}x ${i.name} (Tam: ${i.size}) — ${formatBRL(i.price * i.qty)}`);
+      const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      let addressBlock = `*Recebimento:* ${deliveryType}`;
+      if (deliveryType.startsWith("Entrega")) { addressBlock += `\n*Endereço:* ${street}\n*Bairro/Cidade:* ${neighborhood}`; if (complement) addressBlock += `\n*Complemento/CEP:* ${complement}`; }
+      const msgLines = ["Olá! Pedido na BLOGUERINHA CWB:", "", "*Itens:*", ...itemsLines, "", `*Total:* ${formatBRL(total)}`, `*Cliente:* ${customerName}`, addressBlock, `*Pagamento:* ${payment}`];
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgLines.join("\n"))}`, "_blank", "noopener");
+    };
+
+    function openAdminModal() {
+      document.getElementById("loginForm").style.display = isLoggedIn ? "none" : "flex";
+      document.getElementById("adminPanelContent").style.display = isLoggedIn ? "block" : "none";
+      if (isLoggedIn) { renderCategorySelect(); renderAdminProducts(); }
+      document.getElementById("adminModal").classList.add("open");
+    }
+
+    document.getElementById("secretFooterAdmin").onclick = () => {
+      footerTapCount += 1;
+      clearTimeout(footerTapTimer);
+      footerTapTimer = setTimeout(() => { footerTapCount = 0; }, 1600);
+      if (footerTapCount >= 5) {
+        footerTapCount = 0;
+        clearTimeout(footerTapTimer);
+        openAdminModal();
+      }
+    };
+    document.getElementById("closeAdminBtn").onclick = () => document.getElementById("adminModal").classList.remove("open");
+
+    document.getElementById("loginForm").onsubmit = e => {
+      e.preventDefault();
+      if (document.getElementById("adminUser").value.trim() === ADMIN_USER && document.getElementById("adminPass").value === ADMIN_PASS) {
+        isLoggedIn = true; document.getElementById("loginForm").style.display = "none"; document.getElementById("adminPanelContent").style.display = "block";
+        renderCategorySelect(); renderAdminProducts();
+      } else { alert("Usuário ou senha inválidos."); }
+    };
+
+    document.getElementById("addProductForm").onsubmit = async e => {
+      e.preventDefault();
+      const saveBtn = document.getElementById("saveProductBtn");
+      const name = document.getElementById("pName").value.trim();
+      const selectedCat = document.getElementById("pCategorySelect").value;
+      const newCatInput = document.getElementById("pNewCategory").value.trim();
+      let category = selectedCat;
+      if (selectedCat === "__NEW__") {
+        if (!newCatInput) { alert("Digite o nome da nova categoria."); return; }
+        category = newCatInput;
+        if (!getAllCategories().some(c => c.toLowerCase() === category.toLowerCase())) { customCategories.push(category); saveCustomCategories(); }
+      }
+      const soldOut = document.getElementById("pStatus").value === "sold_out";
+      const sizesRaw = document.getElementById("pSizes").value.trim();
+      const sizes = sizesRaw ? sizesRaw.split(",").map(s => s.trim()).filter(Boolean) : ["Tamanho Único"];
+      const price = parseFloat(document.getElementById("pPrice").value);
+      const urlRaw = document.getElementById("pImage").value.trim();
+      const urlList = urlRaw ? urlRaw.split(/[\n,]+/).map(u => u.trim()).filter(Boolean) : [];
+      const fileInput = document.getElementById("pFiles");
+      const files = fileInput && fileInput.files ? Array.from(fileInput.files) : [];
+      if (!name || isNaN(price)) return;
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Salvando fotos...";
+      const uploadedImages = [];
+      for (const file of files) {
+        try {
+          const dataUrl = await compressImageFile(file);
+          if (dataUrl) uploadedImages.push(dataUrl);
+        } catch {}
+      }
+
+      const images = [...uploadedImages, ...urlList];
+      const newProduct = { id: String(Date.now()), name, category, sizes, price, soldOut, images, image: images[0] || "" };
+      products.unshift(newProduct);
+
+      const ok = await saveProducts();
+      saveBtn.disabled = false;
+      saveBtn.textContent = "Salvar peça";
+      if (!ok) { products.shift(); return; }
+
+      e.target.reset();
+      document.getElementById("pSizes").value = "Tamanho Único"; document.getElementById("pStatus").value = "available";
+      renderCategorySelect(); renderCategories(); renderProducts(); renderAdminProducts();
+    };
+
+    function renderAdminProducts() {
+      const list = document.getElementById("adminProductList");
+      list.innerHTML = "";
+      products.forEach(p => {
+        const imgsCount = (Array.isArray(p.images) ? p.images.length : (p.image ? 1 : 0));
+        const item = document.createElement("div");
+        item.className = "admin-item";
+        const statusLabel = p.soldOut ? " • ESGOTADA" : " • Disponível";
+        const toggleText = p.soldOut ? "Marcar disponível" : "Peça esgotada";
+        item.innerHTML = `<div><strong>${p.name}</strong><br /><span style="color:var(--muted);">${p.category || "Modinha"} • ${(p.sizes || []).join(", ")} • ${formatBRL(p.price)} • ${imgsCount} foto(s)</span><strong style="color:${p.soldOut ? "#ff8c8c" : "#8ce99a"};">${statusLabel}</strong></div><div class="admin-item-btns"><button class="btn btn-warning toggle-soldout-btn" type="button">${toggleText}</button><button class="btn btn-danger delete-btn" type="button">Excluir</button></div>`;
+        item.querySelector(".toggle-soldout-btn").onclick = async () => { p.soldOut = !p.soldOut; if (p.soldOut) { cart = cart.filter(c => c.id !== p.id); renderCartBadge(); } await saveProducts(); renderProducts(); renderAdminProducts(); };
+        item.querySelector(".delete-btn").onclick = async () => { products = products.filter(x => x.id !== p.id); cart = cart.filter(c => c.id !== p.id); await saveProducts(); renderCartBadge(); renderCategories(); renderProducts(); renderAdminProducts(); };
+        list.appendChild(item);
+      });
+    }
+
+    document.getElementById("searchInput").oninput = renderProducts;
+    renderCartBadge();
+    initProducts();
+  </script>
+</body>
+</html>
