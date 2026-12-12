@@ -1279,5 +1279,774 @@
     renderCartBadge();
   </script>
 </body>
+    <script>
+    const WHATSAPP_NUMBER = "5541999391012";
+    const BRAND_LOGO = "./6dd40740-78b5-4949-847f-710c505ee49a.jpeg";
+    const CATEGORIES = [
+      "Todos",
+      "Coleção Natal",
+      "Coleção Ano Novo",
+      "Coleção Praia",
+      "Coleção Modinha"
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "1",
+        name: "Conjunto poliamida premium pimenta",
+        category: "Coleção Natal",
+        sizes: ["Tamanho Único"],
+        price: 199.99,
+        soldOut: false,
+        images: ["./02cddf74-047c-460f-a43f-31c77752041c.jpeg"]
+      },
+      {
+        id: "2",
+        name: "Conjunto tricô modal pimenta",
+        category: "Coleção Natal",
+        sizes: ["Tamanho Único"],
+        price: 219.90,
+        soldOut: false,
+        images: ["./da526774-e730-4a1e-8552-1367fb78f363.jpeg"]
+      },
+      {
+        id: "3",
+        name: "Conjunto modal premium pimenta",
+        category: "Coleção Natal",
+        sizes: ["Tamanho Único"],
+        price: 229.90,
+        soldOut: false,
+        images: ["./b9ae2c37-cb93-4870-826e-6a007bff45b0.jpeg"]
+      },
+      {
+        id: "4",
+        name: "Conjunto Canelado 3d faixa rosa",
+        category: "Coleção Natal",
+        sizes: ["Tamanho Único"],
+        price: 229.99,
+        soldOut: false,
+        images: ["./a399a9c3-96da-4b3d-8a55-5c08391e5dfb.jpeg"]
+      },
+      {
+        id: "5",
+        name: "Vestido modal pimenta",
+        category: "Coleção Natal",
+        sizes: ["Tamanho Único"],
+        price: 199.90,
+        soldOut: false,
+        images: ["./7827cf0b-de98-43ef-b33a-6fcef6f590e4.jpeg"]
+      },
+      {
+        id: "6",
+        name: "Vestido poliamida premium",
+        category: "Coleção Natal",
+        sizes: ["Tamanho Único"],
+        price: 189.90,
+        soldOut: false,
+        images: ["./0ae4a9a1-e635-4bd6-9803-deb2842304a2.jpeg"]
+      },
+      {
+        id: "7",
+        name: "Vestido tricô modal pimenta",
+        category: "Coleção Natal",
+        sizes: ["Tamanho Único"],
+        price: 199.90,
+        soldOut: false,
+        images: ["./16cb765d-ccd6-480e-8301-b843c82418a2.jpeg"]
+      },
+      {
+        id: "8",
+        name: "conjunto modal premium pimenta",
+        category: "Coleção Natal",
+        sizes: ["Tamanho Único"],
+        price: 229.90,
+        soldOut: false,
+        images: ["./21d21307-f7b4-4a00-9bd4-c911cc72ed8a.jpeg"]
+      },
+      {
+        id: "9",
+        name: "vestido tomara tricô pimenta",
+        category: "Coleção Natal",
+        sizes: ["Tamanho Único"],
+        price: 199.90,
+        soldOut: false,
+        images: ["./3a796abc-e060-4dcb-8ed2-1584e117a800.jpeg"]
+      },
+      {
+        id: "10",
+        name: "conjunto canelado 3d",
+        category: "Coleção Natal",
+        sizes: ["Tamanho Único"],
+        price: 229.90,
+        soldOut: false,
+        images: ["./fb15045d-60c5-4ec9-bf11-f6aec9aa8252.jpeg"]
+      },
+      {
+        id: "11",
+        name: "conjunto mid Glamurosa duplo",
+        category: "Coleção Natal",
+        sizes: ["Tamanho Único"],
+        price: 99.90,
+        soldOut: false,
+        images: ["./ba6b3eba-e9ac-4565-9543-3d7dd5475092.jpeg"]
+      },
+      {
+        id: "12",
+        name: "Conjunto tricô modal pimenta",
+        category: "Coleção Ano Novo",
+        sizes: ["Tamanho único"],
+        price: 199.90,
+        soldOut: false,
+        images: ["./e5893090-1ee6-45bc-a363-474161c5dde1.jpeg"]
+      },
+      {
+        id: "13",
+        name: "Conjunto poliamida",
+        category: "Coleção Ano Novo",
+        sizes: ["Tamanho único"],
+        price: 229.90,
+        soldOut: false,
+        images: ["./e20d1ebd-1810-402d-abd6-96527d0cc80a.jpeg"]
+      },
+      {
+        id: "14",
+        name: "Vestido canelado 3d",
+        category: "Coleção Ano Novo",
+        sizes: ["Tamanho único"],
+        price: 199.90,
+        soldOut: false,
+        images: ["./d7bea66b-9bc0-46e7-a44a-5aa1562c9521.jpeg"]
+      },
+      {
+        id: "15",
+        name: "Conjunto Pimenta",
+        category: "Coleção Ano Novo",
+        sizes: ["Tamanho único"],
+        price: 179.90,
+        soldOut: false,
+        images: ["./6b6da7a6-5c72-498c-b8a6-23d141a32e48.jpeg"]
+      },
+      {
+        id: "16",
+        name: "Conjunto Glamurosa forro duplo",
+        category: "Coleção Ano Novo",
+        sizes: ["Tamanho único"],
+        price: 99.90,
+        soldOut: false,
+        images: [
+          "./29e3e0da-2faf-44eb-8b1d-da4be24e18e7.jpeg",
+          "./556c45bd-e7d7-4592-b0af-707e2f591461.jpeg"
+        ]
+      },
+      {
+        id: "17",
+        name: "Biquíni beijinho glamurosa",
+        category: "Coleção Praia",
+        sizes: ["Tamanho Único"],
+        price: 179.90,
+        soldOut: false,
+        images: [
+          "./233ce8ef-26d5-4965-bb57-7612a20cf90c.jpeg",
+          "./e9f7e235-5c8a-430d-afc8-3d9b59492a6d.jpeg",
+          "./3251c974-0740-49d9-8238-ef71f9c1d48d.jpeg"
+        ]
+      },
+      {
+        id: "18",
+        name: "Biquíni trijunto glamurosa",
+        category: "Coleção Praia",
+        sizes: ["Tamanho Único"],
+        price: 179.90,
+        soldOut: false,
+        images: [
+          "./a1171c34-147a-41ba-a3e5-7c526f235a1a.jpeg",
+          "./0c95b763-ac61-4db9-90f3-0f0ee0308c4e.jpeg"
+        ]
+      },
+      {
+        id: "19",
+        name: "conjunto e cropd glamurosa",
+        category: "Coleção Praia",
+        sizes: ["Tamanho Único"],
+        price: 189.90,
+        soldOut: false,
+        images: [
+          "./29273fd4-562b-447d-9dd5-a8df2967bad2.jpeg",
+          "./33bd9c63-b4de-4959-906d-54fc4d160bb5.jpeg"
+        ]
+      },
+      {
+        id: "20",
+        name: "Biquíni Victoria secret",
+        category: "Coleção Praia",
+        sizes: ["Tamanho único"],
+        price: 179.90,
+        soldOut: false,
+        images: [
+          "./0d659fa1-6e64-48d2-9601-e62e81086d59.jpeg",
+          "./7f7b9617-9f0d-4e07-b01a-26e5e9d09f74.jpeg"
+        ]
+      },
+      {
+        id: "21",
+        name: "Conjunto glamurosa",
+        category: "Coleção Praia",
+        sizes: ["Tamanho Único"],
+        price: 179.90,
+        soldOut: false,
+        images: ["./9f0fd64c-6686-46c6-a587-e1c5d443fbd4.jpeg"]
+      },
+      {
+        id: "22",
+        name: "Vestido tricô modal pimenta",
+        category: "Coleção Natal",
+        sizes: ["Tamanho único"],
+        price: 179.90,
+        soldOut: false,
+        images: ["./15b0b0db-7ccf-4945-ae56-6a7a4ce54585.jpeg"]
+      }
+    ];
+          function loadCart() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.cart);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(state.cart));
+      } catch {}
+    }
+
+    function formatBRL(value) {
+      return Number(value || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function getProductImages(product) {
+      if (Array.isArray(product.images) && product.images.length) {
+        return product.images.filter(Boolean);
+      }
+      return [BRAND_LOGO];
+    }
+
+    function getProductSizes(product) {
+      return Array.isArray(product.sizes) && product.sizes.length
+        ? product.sizes
+        : ["Tamanho Único"];
+    }
+
+    function getSelectedSize(product) {
+      const sizes = getProductSizes(product);
+      const chosen = state.selectedSizesByProduct[product.id];
+      return sizes.includes(chosen) ? chosen : sizes[0];
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = "";
+
+      CATEGORIES.forEach(category => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn" + (state.selectedCategory === category ? " active" : "");
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(state.selectedCategory === category));
+        btn.textContent = category;
+        btn.addEventListener("click", () => {
+          state.selectedCategory = category;
+          renderCategories();
+          renderProducts();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function getFilteredProducts() {
+      const term = state.search.trim().toLowerCase();
+      return state.products.filter(product => {
+        const matchCategory = term || state.selectedCategory === "Todos"
+          ? true
+          : product.category === state.selectedCategory;
+        const matchSearch = !term
+          || product.name.toLowerCase().includes(term)
+          || product.category.toLowerCase().includes(term)
+          || getProductSizes(product).some(s => s.toLowerCase().includes(term));
+        return matchCategory && matchSearch;
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const heading = document.getElementById("catalogHeading");
+      const count = document.getElementById("catalogCount");
+      const list = getFilteredProducts();
+
+      heading.textContent = state.search.trim()
+        ? `Resultados para "${state.search.trim()}"`
+        : state.selectedCategory === "Todos"
+          ? "Todas as peças"
+          : state.selectedCategory;
+      count.textContent = `${list.length} ${list.length === 1 ? "peça" : "peças"}`;
+
+      grid.innerHTML = "";
+      if (!list.length) {
+        grid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1;padding:18px 0;">Nenhuma peça encontrada nesta busca ou coleção.</p>`;
+        return;
+      }
+
+      list.forEach(product => {
+        const imgs = getProductImages(product);
+        const sizes = getProductSizes(product);
+        const selectedSize = getSelectedSize(product);
+
+        const card = document.createElement("article");
+        card.className = "card" + (product.soldOut ? " sold-out" : "");
+
+        const clickArea = document.createElement("div");
+        clickArea.className = "card-click-area";
+        clickArea.addEventListener("click", () => openDetailModal(product.id));
+
+        const img = document.createElement("img");
+        img.src = imgs[0];
+        img.alt = product.name;
+        img.loading = "lazy";
+        clickArea.appendChild(img);
+
+        if (product.soldOut) {
+          const badge = document.createElement("span");
+          badge.className = "sold-out-badge";
+          badge.textContent = "Esgotado";
+          clickArea.appendChild(badge);
+        }
+
+        if (imgs.length > 1) {
+          const photoBadge = document.createElement("span");
+          photoBadge.className = "photo-count-badge";
+          photoBadge.textContent = `${imgs.length} fotos`;
+          clickArea.appendChild(photoBadge);
+        }
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+        body.innerHTML = `
+          <span class="card-cat">${product.category}</span>
+          <h2 class="card-title">${product.name}</h2>
+          <div class="price">${formatBRL(product.price)}</div>
+          ${product.soldOut ? `<div class="sold-out-text">Peça esgotada no momento</div>` : ""}
+        `;
+        clickArea.appendChild(body);
+        card.appendChild(clickArea);
+
+        const sizeBox = document.createElement("div");
+        sizeBox.className = "card-size-box";
+        const sizesRow = document.createElement("div");
+        sizesRow.className = "sizes-row";
+
+        sizes.forEach(size => {
+          const pill = document.createElement("button");
+          pill.type = "button";
+          pill.className = "size-pill" + (size === selectedSize ? " selected" : "");
+          pill.textContent = size;
+          pill.addEventListener("click", e => {
+            e.stopPropagation();
+            state.selectedSizesByProduct[product.id] = size;
+            renderProducts();
+          });
+          sizesRow.appendChild(pill);
+        });
+
+        sizeBox.appendChild(sizesRow);
+        card.appendChild(sizeBox);
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "btn btn-accent";
+        addBtn.textContent = product.soldOut ? "Esgotado" : "Adicionar ao carrinho";
+        addBtn.disabled = Boolean(product.soldOut);
+        addBtn.addEventListener("click", () => addToCart(product.id, getSelectedSize(product)));
+        actions.appendChild(addBtn);
+
+        const row = document.createElement("div");
+        row.className = "card-actions-row";
+
+        const detailBtn = document.createElement("button");
+        detailBtn.type = "button";
+        detailBtn.className = "btn";
+        detailBtn.style.flex = "1";
+        detailBtn.textContent = "Ver detalhes";
+        detailBtn.addEventListener("click", () => openDetailModal(product.id));
+
+        const waBtn = document.createElement("a");
+        waBtn.className = "btn btn-whatsapp";
+        waBtn.style.flex = "1";
+        waBtn.target = "_blank";
+        waBtn.rel = "noopener";
+        waBtn.textContent = "WhatsApp";
+        const singleMsg = encodeURIComponent(
+          `Olá, BLOGUERINHA CWB! Tenho interesse na peça: *${product.name}* (${getSelectedSize(product)}) - ${formatBRL(product.price)}.`
+        );
+        waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${singleMsg}`;
+
+        row.appendChild(detailBtn);
+        row.appendChild(waBtn);
+        actions.appendChild(row);
+        card.appendChild(actions);
+
+        grid.appendChild(card);
+      });
+    }
+
+    function openDetailModal(productId) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product) return;
+
+      const imgs = getProductImages(product);
+      const sizes = getProductSizes(product);
+      const selectedSize = getSelectedSize(product);
+      state.detailGallery = { images: imgs, index: 0 };
+
+      document.getElementById("detailTitle").textContent = product.name;
+      const body = document.getElementById("detailBody");
+
+      body.innerHTML = `
+        <div class="detail-img-wrap" id="detailImgWrap">
+          <img class="detail-img" id="detailMainImg" src="${imgs[0]}" alt="${product.name}" />
+          <span class="fullscreen-hint">🔍 Tela cheia (${imgs.length} ${imgs.length === 1 ? "foto" : "fotos"})</span>
+        </div>
+        <div class="thumbs-row" id="detailThumbs"></div>
+        <p class="card-cat">${product.category} • Ref #${product.id}</p>
+        <div class="price" style="margin:6px 0 10px;">${formatBRL(product.price)}</div>
+        ${product.soldOut ? `<div class="sold-out-text" style="margin-bottom:10px;">Peça esgotada no momento</div>` : ""}
+        <span class="field-label">Tamanho selecionado</span>
+        <div class="sizes-row" id="detailSizesRow" style="margin-bottom:14px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-accent" id="detailAddCartBtn" type="button" style="flex:1;" ${product.soldOut ? "disabled" : ""}>
+            ${product.soldOut ? "Esgotado" : "Adicionar ao carrinho"}
+          </button>
+          <a class="btn btn-whatsapp" id="detailWaBtn" target="_blank" rel="noopener" style="flex:1;">Pedir no WhatsApp</a>
+        </div>
+      `;
+
+      const thumbsEl = document.getElementById("detailThumbs");
+      if (imgs.length <= 1) {
+        thumbsEl.style.display = "none";
+      } else {
+        imgs.forEach((src, idx) => {
+          const thumb = document.createElement("button");
+          thumb.type = "button";
+          thumb.className = "thumb-btn" + (idx === 0 ? " active" : "");
+          thumb.innerHTML = `<img src="${src}" alt="Foto ${idx + 1}" />`;
+          thumb.addEventListener("click", () => {
+            state.detailGallery.index = idx;
+            document.getElementById("detailMainImg").src = src;
+            thumbsEl.querySelectorAll(".thumb-btn").forEach((el, i) => {
+              el.classList.toggle("active", i === idx);
+            });
+          });
+          thumbsEl.appendChild(thumb);
+        });
+      }
+
+      const sizesRow = document.getElementById("detailSizesRow");
+      sizes.forEach(size => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "size-pill" + (size === selectedSize ? " selected" : "");
+        pill.textContent = size;
+        pill.addEventListener("click", () => {
+          state.selectedSizesByProduct[product.id] = size;
+          sizesRow.querySelectorAll(".size-pill").forEach(el => {
+            el.classList.toggle("selected", el.textContent === size);
+          });
+          updateDetailWaLink(product);
+          renderProducts();
+        });
+        sizesRow.appendChild(pill);
+      });
+
+      function updateDetailWaLink(prod) {
+        const currentSize = getSelectedSize(prod);
+        const msg = encodeURIComponent(
+          `Olá, BLOGUERINHA CWB! Quero pedir a peça: *${prod.name}* (${currentSize}) - ${formatBRL(prod.price)}.`
+        );
+        document.getElementById("detailWaBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+      }
+
+      updateDetailWaLink(product);
+
+      document.getElementById("detailAddCartBtn").addEventListener("click", () => {
+        if (product.soldOut) return;
+        addToCart(product.id, getSelectedSize(product));
+        closeModal("detailModal");
+      });
+
+      document.getElementById("detailImgWrap").addEventListener("click", () => {
+        openFullscreenGallery(state.detailGallery.images, state.detailGallery.index);
+      });
+
+      openModal("detailModal");
+    }
+
+    function openFullscreenGallery(images, startIndex = 0) {
+      state.fullscreenGallery = {
+        images: images.length ? images : [BRAND_LOGO],
+        index: Math.max(0, Math.min(startIndex, images.length - 1))
+      };
+      updateFullscreenView();
+      document.getElementById("fullscreenModal").classList.add("open");
+    }
+
+    function updateFullscreenView() {
+      const { images, index } = state.fullscreenGallery;
+      document.getElementById("fullscreenImg").src = images[index];
+      document.getElementById("fullscreenCounter").textContent = `${index + 1} / ${images.length}`;
+      document.getElementById("fullscreenControls").style.display = images.length > 1 ? "flex" : "none";
+    }
+
+    function stepFullscreen(delta) {
+      const { images, index } = state.fullscreenGallery;
+      if (!images.length) return;
+      state.fullscreenGallery.index = (index + delta + images.length) % images.length;
+      updateFullscreenView();
+    }
+
+    function addToCart(productId, size) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product || product.soldOut) return;
+
+      const chosenSize = size || getSelectedSize(product);
+      const existing = state.cart.find(item => item.id === product.id && item.size === chosenSize);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          id: product.id,
+          name: product.name,
+          size: chosenSize,
+          price: Number(product.price) || 0,
+          qty: 1
+        });
+      }
+      saveCart();
+      renderCartBadge();
+    }
+
+    function changeCartQty(index, delta) {
+      const item = state.cart[index];
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      saveCart();
+      renderCartBadge();
+      renderCartModal();
+    }
+
+    function renderCartBadge() {
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = String(totalQty);
+    }
+
+    function renderCartModal() {
+      const container = document.getElementById("cartItems");
+      const totalEl = document.getElementById("cartTotal");
+
+      if (!state.cart.length) {
+        container.innerHTML = `<p style="color:var(--muted);padding:10px 0;">Seu carrinho está vazio.</p>`;
+        totalEl.textContent = formatBRL(0);
+        return;
+      }
+
+      container.innerHTML = "";
+      let total = 0;
+
+      state.cart.forEach((item, idx) => {
+        const subtotal = item.price * item.qty;
+        total += subtotal;
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `
+          <div>
+            <strong>${item.name}</strong>
+            <div style="font-size:0.78rem;color:var(--muted);">${item.size} • ${formatBRL(item.price)} un.</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button class="btn" type="button" data-action="dec">-</button>
+            <span style="min-width:18px;text-align:center;font-weight:700;">${item.qty}</span>
+            <button class="btn" type="button" data-action="inc">+</button>
+            <button class="btn btn-danger" type="button" data-action="rm">×</button>
+          </div>
+        `;
+
+        row.querySelector('[data-action="dec"]').addEventListener("click", () => changeCartQty(idx, -1));
+        row.querySelector('[data-action="inc"]').addEventListener("click", () => changeCartQty(idx, 1));
+        row.querySelector('[data-action="rm"]').addEventListener("click", () => {
+          state.cart.splice(idx, 1);
+          saveCart();
+          renderCartBadge();
+          renderCartModal();
+        });
+
+        container.appendChild(row);
+      });
+
+      totalEl.textContent = formatBRL(total);
+    }
+
+    function toggleAddressFields() {
+      const type = document.getElementById("cDeliveryType").value;
+      const isDelivery = !type.toLowerCase().includes("retirada");
+      document.getElementById("addressFields").style.display = isDelivery ? "flex" : "none";
+      document.getElementById("cStreet").required = isDelivery;
+      document.getElementById("cNeighborhood").required = isDelivery;
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      renderCartModal();
+      toggleAddressFields();
+      openModal("cartModal");
+    });
+
+    document.getElementById("closeCartBtn").addEventListener("click", () => closeModal("cartModal"));
+    document.getElementById("closeDetailBtn").addEventListener("click", () => closeModal("detailModal"));
+    document.getElementById("openInstaAddressBtn").addEventListener("click", () => openModal("instaModal"));
+    document.getElementById("closeInstaBtn").addEventListener("click", () => closeModal("instaModal"));
+
+    document.getElementById("copyAddressBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("BLOGUERINHA CWB • @bloguerinha_cwb_vs • Curitiba - PR");
+        alert("Informação copiada!");
+      } catch {
+        alert("Curitiba - PR • @bloguerinha_cwb_vs");
+      }
+    });
+
+    document.getElementById("closeFullscreenBtn").addEventListener("click", () => {
+      document.getElementById("fullscreenModal").classList.remove("open");
+    });
+    document.getElementById("prevFullscreenBtn").addEventListener("click", () => stepFullscreen(-1));
+    document.getElementById("nextFullscreenBtn").addEventListener("click", () => stepFullscreen(1));
+
+    const fullscreenStage = document.getElementById("fullscreenStage");
+    fullscreenStage.addEventListener("touchstart", e => {
+      if (e.touches && e.touches.length === 1) {
+        state.touchStartX = e.touches[0].clientX;
+      }
+    }, { passive: true });
+    fullscreenStage.addEventListener("touchend", e => {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const diffX = e.changedTouches[0].clientX - state.touchStartX;
+      if (Math.abs(diffX) > 45) {
+        stepFullscreen(diffX < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    document.addEventListener("keydown", e => {
+      const fsOpen = document.getElementById("fullscreenModal").classList.contains("open");
+      if (fsOpen) {
+        if (e.key === "Escape") document.getElementById("fullscreenModal").classList.remove("open");
+        if (e.key === "ArrowLeft") stepFullscreen(-1);
+        if (e.key === "ArrowRight") stepFullscreen(1);
+        return;
+      }
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+      }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("cDeliveryType").addEventListener("change", toggleAddressFields);
+
+    document.getElementById("checkoutForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!state.cart.length) {
+        alert("Adicione pelo menos uma peça ao carrinho antes de finalizar.");
+        return;
+      }
+
+      const name = document.getElementById("cName").value.trim();
+      const deliveryType = document.getElementById("cDeliveryType").value;
+      const street = document.getElementById("cStreet").value.trim();
+      const neighborhood = document.getElementById("cNeighborhood").value.trim();
+      const complement = document.getElementById("cComplement").value.trim();
+      const payment = document.getElementById("cPayment").value;
+
+      const lines = state.cart.map(item =>
+        `• ${item.qty}x *${item.name}* (${item.size}) — ${formatBRL(item.price * item.qty)}`
+      );
+      const total = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      let addressText = "Retirada na loja (Curitiba - PR)";
+      if (!deliveryType.toLowerCase().includes("retirada")) {
+        addressText = `${street} — ${neighborhood}${complement ? ` (${complement})` : ""}`;
+      }
+
+      const message = [
+        "*NOVO PEDIDO — BLOGUERINHA CWB*",
+        "",
+        "*Cliente:* " + name,
+        "*Recebimento:* " + deliveryType,
+        "*Endereço:* " + addressText,
+        "*Pagamento:* " + payment,
+        "",
+        "*Itens:*",
+        ...lines,
+        "",
+        "*Total:* " + formatBRL(total)
+      ].join("\n");
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    renderCategories();
+    renderProducts();
+    renderCartBadge();
+  </script>
+</body>
 </html>
+
+    const STORAGE_KEYS = {
+      cart: "bloguerinha_cwb_cart_v1"
+    };
+
+    const state = {
+      products: DEFAULT_PRODUCTS.map(p => ({ ...p, images: [...p.images], sizes: [...p.sizes] })),
+      cart: loadCart(),
+      selectedCategory: "Todos",
+      search: "",
+      selectedSizesByProduct: {},
+      detailGallery: { images: [], index: 0 },
+      fullscreenGallery: { images: [], index: 0 },
+      touchStartX: 0
+    };
+      
       
